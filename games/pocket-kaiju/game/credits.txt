@@ -1,0 +1,4 @@
+Pocket Kaiju
+Mochi, the clockwork guardians, all geometry, world art, animation, interface and synthetic effects were made for this game. Locations are imaginary dioramas inspired by real landmarks.
+Original music: “Big Feet, Little Streets”. Made with OpenAI Sound and edited for looping.
+Shared Skyloop mobile, game UI and results helpers from the Web Games Portal workspace. All assets are local.

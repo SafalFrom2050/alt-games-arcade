@@ -1,0 +1,6 @@
+Tiny World · The Silent Bell
+Original design, words, procedural meshes, shaders, icon drawings and synthesized sound effects created for this game.
+Moss's original concept sheet used OpenAI image generation. The 3D character was modeled, rigged and animated in Blender and Tiny World's WebGL renderer.
+The shared Skyloop mobile, settings and results modules are included from the Web Games Portal workspace.
+“Under the Clover” · Original score made with OpenAI Sound and edited for looping.
+No remote runtime resources.

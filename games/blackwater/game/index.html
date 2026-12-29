@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062d3d">
+<title>Blackwater</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-anchor" viewBox="0 0 32 32"><circle cx="16" cy="5" r="3"/><path d="M16 8v21M9 12h14M3 18q1 8 13 11 12-3 13-11M2 24l1-6 5 3m16 0 5-3 1 6"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.7"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2m-21.2 0L26.6 5.4"/></symbol>
+<symbol id="i-sail" viewBox="0 0 32 32"><path d="M3 23h26l-6 6H8zM16 3v17H4Q13 11 16 3ZM20 6v14h8Q22 14 20 6Z" fill="currentColor"/></symbol>
+<symbol id="i-fire" viewBox="0 0 32 32"><circle cx="12" cy="22" r="6.4"/><circle cx="12" cy="22" r="1" fill="currentColor"/><path d="M6 19Q.5 15 7 11l17-6 4 8-11 5M23 4l4-1 4 10-4 1M18 23l9 4h-11M5 15l-3-2M23 17l5 4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 32 32"><path d="M10 11q0-6 6-6 6 0 6 6 0 3-4 5l-2 2v1M16 25h.1" stroke-width="3"/></symbol>
+<symbol id="i-map" viewBox="0 0 32 32"><path d="M3 7l9-4 8 4 9-4v22l-9 4-8-4-9 4zM12 3v22m8-18v22"/></symbol>
+<symbol id="i-go" viewBox="0 0 32 32"><path d="M5 16h21m-8-9 9 9-9 9"/></symbol>
+<symbol id="i-wind" viewBox="0 0 32 32"><path d="M3 12h15c5 0 5-8 0-8q-3 0-3.5 2.7M5 17h21c5 0 5-8 0-8M3 22h13c5 0 5 7 0 7q-3 0-3.5-2.6M23 22h5"/></symbol>
+<symbol id="i-book" viewBox="0 0 32 32"><path d="M16 27q-5-5-13-3V5q8-2 13 3 5-5 13-3v19q-8-2-13 3V8M7 10l5 1.6M7 15l5 1.6m8-5 5-1.6m-5 6.6 5-1.6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 32 32"><path d="M11 7v18M21 7v18" stroke-width="5"/></symbol>
+<symbol id="i-coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 8l5 8-5 8-5-8Z" fill="currentColor"/></symbol>
+<symbol id="i-close" viewBox="0 0 32 32"><path d="M7 7l18 18m0-18L7 25"/></symbol>
+<symbol id="i-tune" viewBox="0 0 32 32"><path d="M4 8h5m5 0h14M4 16h14m6 0h4M4 24h6m6 0h12M11 5v6m10 2v6M13 21v6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 32 32"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z" fill="currentColor"/></symbol>
+<symbol id="i-flag" viewBox="0 0 32 32"><path d="M6 29V5Q11 2 16 5t10 0v15q-5 3-10 0T6 20"/></symbol>
+<symbol id="i-star" viewBox="0 0 32 32"><path d="M16 1l3 11 12 4-12 3-3 12-3-12-12-3 12-4Z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 32 32"><path d="M2 13Q7 7 12 13t10 0 8 0M2 21q5-6 10 0t10 0 8 0"/></symbol>
+</svg>
+<main id="sea" aria-label="Blackwater">
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="water" tabindex="0" aria-label="Drag sideways to steer. Hold Fire when alongside. Use the chart for directions."></canvas>
+<div id="play" hidden>
+  <button id="map" data-act="map" aria-label="Sea chart"><canvas id="mini"></canvas><span><svg><use href="#i-map"/></svg></span></button>
+  <div id="tools"><div id="status"><span id="money"></span><div id="hp"><i></i></div></div>
+    <button class="round" data-act="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+  </div>
+  <button id="pilot" data-act="pilot" aria-label="Follow chart"><div id="dest"></div><span id="range"></span></button>
+  <div id="actions">
+    <button id="kit" data-act="repair" aria-label="Repair hull"><svg><use href="#i-plus"/></svg><span></span></button>
+    <button id="gust" data-act="boost" aria-label="Catch a gust"><svg><use href="#i-wind"/></svg><span>Gust</span></button>
+    <button id="trim" data-act="trim" aria-label="Change sails"><svg><use href="#i-sail"/></svg><span>Full</span></button>
+    <button id="fire" aria-label="Fire broadside"><svg><use href="#i-fire"/></svg><span>Fire</span></button>
+  </div>
+  <button id="helm" aria-label="Steer"><b>‹</b><svg><use href="#i-wheel"/></svg><b>›</b></button>
+  <button id="offer" class="gold" data-act="interact" hidden></button>
+  <div id="hint" role="status"></div>
+</div>
+<section id="glass" hidden>
+  <div id="glass-status"><strong id="species"></strong><b id="glass-count"></b></div>
+  <div class="options"><button class="round" data-act="watch-pause" aria-label="Pause spyglass"><svg><use href="#i-pause"/></svg></button></div>
+  <div id="field-tip" role="status"></div>
+</section>
+<section id="home" hidden>
+  <div class="brand">
+    <div class="seal">
+      <svg viewBox="0 0 190 58" aria-hidden="true">
+        <path d="M2 36h57m-37-5h36m-12 10h16m126-5h-57m37-5h-36m12 10h-16"/>
+        <path d="M95 1l4 22 22-13-12 21 14 3-14 4 8 12-18-8-4 14-4-14-18 8 8-12-14-4 14-3-12-21 22 13z"/>
+        <circle cx="95" cy="32" r="18" fill="#112334"/><circle cx="95" cy="32" r="21" stroke-dasharray="1 4"/>
+        <use href="#i-anchor" x="81" y="18" width="28" height="28" stroke-width="2.3"/>
+      </svg>
+    </div>
+    <h1>Blackwater</h1>
+    <div class="subtitle">The three keys</div>
+  </div>
+  <div class="startmenu">
+    <button class="gold" data-act="sail"><svg><use href="#i-wheel"/></svg><span>Set sail</span></button>
+    <button data-act="legends"><svg><use href="#i-book"/></svg>Legends</button>
+    <button data-act="contracts"><svg><use href="#i-flag"/></svg>Contracts</button>
+    <button data-act="map"><svg><use href="#i-map"/></svg>Chart</button>
+  </div>
+  <div class="options"><button class="round" data-act="help" aria-label="How to sail"><svg><use href="#i-chat"/></svg></button><button class="round" data-act="settings" aria-label="Settings"><svg><use href="#i-tune"/></svg></button></div>
+</section>
+<div id="lookout" hidden>
+  <div class="options">
+    <button class="round" data-act="closer" aria-label="Zoom in">+</button>
+    <button class="round" data-act="farther" aria-label="Zoom out">−</button>
+    <button class="round" data-act="exit-look" aria-label="Resume sailing"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <span>Drag to orbit · Tap to hide or show controls</span>
+</div>
+<dialog id="panel" aria-labelledby="caption"></dialog>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

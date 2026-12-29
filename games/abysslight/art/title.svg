@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 235">
+  <title>Abysslight</title>
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#e8ffff"/><stop offset="1" stop-color="#66ebe6"/></linearGradient>
+    <linearGradient id="signal"><stop stop-color="#31c5f2" stop-opacity=".05"/><stop offset=".35" stop-color="#4ffff0"/><stop offset=".5" stop-color="#fffcba"/><stop offset=".65" stop-color="#4ffff0"/><stop offset="1" stop-color="#31c5f2" stop-opacity=".06"/></linearGradient>
+    <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".21" stop-color="#fff9ad"/><stop offset=".45" stop-color="#9cffe4"/><stop offset="1" stop-color="#01e9ff" stop-opacity="0"/></radialGradient>
+    <path id="upper" fill-rule="evenodd" d="M12 133 52 48h13l40 85H87L58 68l-28 65Zm34-6 12-27 13 27ZM124 48h43q28 0 28 22 0 13-14 19 17 5 17 20 0 24-31 24h-43Zm17 13v22h24q13 0 13-11t-13-11Zm0 35v24h25q15 0 15-12t-15-12Zm76-48h21l27 36 27-36h21l-39 51v34h-18V99ZM396 48v15h-40q-13 0-13 10 0 7 11 9l23 4q24 4 24 24 0 23-30 23h-44v-15h44q13 0 13-9 0-7-10-9l-26-5q-23-4-23-23 0-24 31-24ZM500 48v15h-40q-13 0-13 10 0 7 11 9l23 4q24 4 24 24 0 23-30 23h-44v-15h44q13 0 13-9 0-7-10-9l-26-5q-23-4-23-23 0-24 31-24Z"/>
+    <path id="light" d="M79 166v43h44m49-43v43m114-37c-8-7-26-10-38-4-12 6-16 24-6 35s34 11 45 5v-18h-22m84-24v43m0-21h46m0-22v43m46-43h48m-24 0v43"/>
+  </defs>
+  <g fill="none" stroke="#86fff2" opacity=".78">
+    <path d="M174 53Q265-36 356 53M212 40q53-37 106 0" stroke-width="1.8"/>
+    <path d="M196 33l6 8m29-25 3 11m64-11-3 11m30 5-6 9" stroke-width="2.5"/>
+    <circle cx="265" cy="10" r="3" fill="#dcfff5"/>
+    <path d="M248 42q17-10 34 0M203 212q62 29 124 0" opacity=".5" stroke-width="1.2"/>
+  </g>
+  <use href="#upper" fill="#002235" stroke="#002235" stroke-width="7" transform="translate(0 3)"/>
+  <use href="#upper" fill="url(#ice)"/>
+  <path fill="url(#signal)" d="m5 146 260-3 260 3-260 3Z"/>
+  <circle cx="265" cy="146" r="21" fill="url(#core)"/>
+  <path fill="#fff6b2" d="M265 128q1 17 24 18-22 1-24 18-2-17-24-18 23-1 24-18Z"/>
+  <g transform="translate(8) scale(.92 1)" fill="none" stroke-linecap="square">
+    <use href="#light" stroke="#042537" stroke-width="11"/>
+    <use href="#light" stroke="#aafff4" stroke-width="6.5"/>
+  </g>
+  <g fill="#b5ffff"><circle cx="20" cy="183" r="2"/><circle cx="25" cy="164" r="1.6"/><circle cx="42" cy="195" r="3"/><circle cx="508" cy="180" r="2.7"/><circle cx="494" cy="202" r="2"/></g>
+</svg>

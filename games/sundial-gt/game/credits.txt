@@ -1,0 +1,22 @@
+SUNDIAL GT  /  Five Islands
+A game created for WGP. The terrain, scenery, cars and textures were authored for this game. No music.
+
+Radio Sole — original station announcements created with Sound for Sundial GT, mixed for the in-car radio.
+Recordings
+Engine — domasx2, Racing car engine sound loops (loop_0), CC0 1.0.
+https://opengameart.org/content/racing-car-engine-sound-loops
+Gravel — Tires on Gravel Road 1, Freesound 251661, CC0 1.0.
+https://freesound.org/s/251661/
+Files from https://github.com/yashimosh/border-run/blob/main/CREDITS.md
+
+Tire slip — Car tire squeal skid loop by audible-edge (Tom Haigh), submitted by qubodup. CC BY 3.0.
+https://opengameart.org/content/car-tire-squeal-skid-loop
+https://creativecommons.org/licenses/by/3.0/
+From https://github.com/stesim/godot-vehicle-sandbox/tree/main/assets/sounds
+Converted to 22.05 kHz mono, crossfaded at the loop point. Pitch and level follow slip and road speed.
+
+Impact, gate latch and flare — Kenney, Sci-Fi Sounds, CC0 1.0.
+impactMetal_002, doorOpen_001, explosionCrunch_004. Playback pitch and levels adjusted.
+https://kenney.nl/assets/sci-fi-sounds
+https://github.com/novincode/atomcut-library/tree/main/packs/kenney-sci-fi-sounds
+https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 590 248" fill-rule="evenodd">
+  <title>Voltbreak</title>
+  <defs>
+    <linearGradient id="white" x2=".08" y2="1">
+      <stop stop-color="white"/><stop offset=".45" stop-color="#fafafe"/><stop offset=".51" stop-color="#c0e2ff"/><stop offset="1" stop-color="#ecffff"/>
+    </linearGradient>
+    <linearGradient id="acid" x2="0" y2="1">
+      <stop stop-color="#fcff70"/><stop offset=".47" stop-color="#daff09"/><stop offset=".49" stop-color="#b3ef00"/><stop offset="1" stop-color="#7bf41c"/>
+    </linearGradient>
+    <linearGradient id="arc" x1=".1" y1=".8" x2="1" y2=".4">
+      <stop stop-color="#00ddf4"/><stop offset=".57" stop-color="#2c60fa"/><stop offset="1" stop-color="#8043fb"/>
+    </linearGradient>
+    <path id="volt" d="M65 22h35l15 52 16-52h36l-34 76H95ZM183 22h71l12 13v50l-13 13h-70l-13-13V35Zm18 22v32h34V44Zm76-22h32v53h48v23h-80Zm61 0h104v23h-34v53h-33V45h-37Z"/>
+    <path id="break" d="M23 105h78l11 10v22l-10 8 11 9v22l-13 11H23Zm32 19v12h26v-12Zm0 30v13h27v-13Zm68-49h74l12 11v29l-15 11 18 31h-35l-15-27h-7v27h-32Zm32 20v15h24v-15Zm66-20h84v20h-53v10h45v18h-45v13h53v21h-84Zm86 82 31-82h47l32 82h-34l-4-13h-35l-4 13Zm44-33h21l-10-30Zm71-49h31v32l32-32h40l-46 40 42 42h-42l-26-31v31h-31Z"/>
+    <g id="word" stroke-linejoin="bevel"><use href="#volt"/><use href="#break"/></g>
+  </defs>
+  <g transform="translate(54 19) skewX(-16) rotate(-3 242 118)">
+    <path fill="#25e9fd" d="m106 16-95 6 77 4zm-25 26L-10 60h96L45 53zm-7 26L9 81l70 1zm418 111 65-3-68 13z"/>
+    <path fill="url(#arc)" d="M53 13h403l-48 77h127l-28 106H244l-45 20 12-20H5l24-16-11-83h74z"/>
+    <use href="#word" fill="#151039" stroke="#3724b7" stroke-width="17" transform="translate(6 10)"/>
+    <use href="#word" fill="#151039" stroke="#101033" stroke-width="14"/>
+    <use href="#volt" fill="url(#white)"/>
+    <use href="#break" fill="url(#acid)"/>
+    <path d="M26 108h73m27 0h71m28 0h77m38 0h41m44 0h26m37 0h32" fill="none" stroke="#fffda9" stroke-width="3"/>
+    <path fill="#ffffff" d="m411 88 46-63 54-8-48 44 46-5-107 83 41-57z" stroke="#100f38" stroke-width="10" stroke-linejoin="bevel"/>
+    <path fill="#19f3ff" d="m411 88 46-63 54-8-48 44 46-5-107 83 41-57z"/>
+    <path fill="#e7ffff" d="m411 88 46-63 54-8-48 44-19 7 21-28z"/>
+    <path fill="#fff" d="m36 99 137-4-26 6zm296 98 202-7-31 8z"/>
+  </g>
+</svg>

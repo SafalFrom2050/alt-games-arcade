@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 544 291" fill-rule="evenodd">
+  <title>Orbit Blitz</title>
+  <defs>
+    <linearGradient id="belt" x2=".4" y2=".9"><stop stop-color="#ff70da"/><stop offset="1" stop-color="#9848f3"/></linearGradient>
+    <linearGradient id="orbit" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#9bedff"/></linearGradient>
+    <linearGradient id="blitz" x2="0" y2="1"><stop stop-color="#ffffde"/><stop offset=".24" stop-color="#ffed75"/><stop offset=".54" stop-color="#ffe933"/><stop offset="1" stop-color="#ff8b32"/></linearGradient>
+    <path id="star" d="M0-18q2 15 16 18Q2 2 0 18-3 3-16 0-2-3 0-18Z"/>
+    <path id="up" d="M119 86q0-39 41-39t41 39q0 39-41 39t-41-39Zm27 0q0 16 14 16t14-16q0-16-14-16t-14 16Zm62-36h40q32 0 32 25 0 16-15 22l19 25h-30l-14-22h-6v22h-26Zm26 19v14h10q10 0 10-7t-10-7Zm55-19h43q26 0 26 19 0 12-12 16 15 3 15 17 0 20-27 20h-45Zm25 17v11h11q7 0 7-5.5t-7-5.5Zm0 26v12h13q7 0 7-6t-7-6Zm56-43h26v72h-26Zm33 0h75v23h-24v49h-27V73h-24Z"/>
+    <path id="down" d="M70 127h65q38 0 38 26 0 17-19 23 22 6 22 24 0 31-45 31H70Zm37 24v16h17q11 0 11-8t-11-8Zm0 38v17h21q10 0 10-9 0-8-10-8Zm79-62h39v72h46v32h-85Zm95 0h38v104h-38Zm47 0h99v29h-31v75h-37v-75h-31Zm110 0h92v25l-47 51h43v28h-96v-25l47-51h-39Z"/>
+    <g id="logo"><use href="#up"/><use href="#down"/></g>
+  </defs>
+  <g transform="translate(255 146) rotate(-13)">
+   <ellipse rx="204" ry="99" fill="#3e3abd" stroke="#1f1965" stroke-width="16"/>
+   <path d="M-198-21Q-38-172 184-47C133-133-146-132-198-21" fill="#57eeff"/>
+   <ellipse rx="252" ry="76" fill="none" stroke="#271860" stroke-width="29"/>
+   <ellipse rx="252" ry="76" fill="none" stroke="url(#belt)" stroke-width="18"/>
+   <path d="M-240-14Q-174-99 121-65Q-132-109-240-14Z" fill="#ffedfc"/>
+  </g>
+  <use href="#star" transform="translate(80 48) scale(1.15)" fill="#fff674"/>
+  <use href="#star" transform="translate(40 100) scale(.54)" fill="#ff98e6"/>
+  <use href="#star" transform="translate(478 221) scale(.75)" fill="#94ffda"/>
+  <use href="#star" transform="translate(411 244) scale(.45)" fill="#ffacf8"/>
+  <g transform="translate(34 10) rotate(-6 250 152) skewX(-14) scale(.95 1)" stroke-linejoin="round">
+    <use href="#logo" fill="#342084" stroke="#25175d" stroke-width="27" transform="translate(-6 10)"/>
+    <use href="#logo" fill="#493bb8" stroke="#924add" stroke-width="19" transform="translate(-3 8)"/>
+    <use href="#logo" fill="#10235e" stroke="#181349" stroke-width="15"/>
+    <use href="#up" fill="url(#orbit)"/>
+    <use href="#down" fill="url(#blitz)"/>
+    <path d="M79 132h49m64 0h24m73 0h22m23 0h83m29 0h69" stroke-width="4" stroke-linecap="round" stroke="#fffdee"/>
+    <path d="M316 116h9l-20 68h16l-34 64 11-54h-16z" fill="#fff"/>
+  </g>
+  <g transform="translate(79 98) rotate(-14) scale(.84)">
+    <circle r="44" fill="#33216a"/>
+    <circle r="37" fill="#fff2b9" stroke="#ff8f24" stroke-width="4"/>
+    <path fill="#ee637f" d="M-5-16 12-4l-6 20h-22l-7-18zm-30-1 10-12 13-6-1 14-18 12zM18-30l12 10 6 16-14-2-10-16zm1 38 16-6-5 18-12 10-8-10zm-43 2 6 13 15 7-9 5-14-8-8-13Z"/>
+    <path d="M-53 1C-76 51 47 1 52-21 73 9-82 73-53 1Z" fill="#91f8ff"/>
+  </g>
+</svg>

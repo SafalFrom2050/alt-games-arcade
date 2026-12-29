@@ -1,0 +1,5 @@
+SKYWAKE
+Original world, dragon and whale meshes, procedural materials, animation and synthesized effects created for Skywake. No downloaded models or textures.
+Original score "Above the River" made with OpenAI Sound and edited for looping.
+Skyloop mobile, game UI and results helpers supplied by the project. Uses the bundled Skyloop results renderer.
+Tilt calculations adapted from the project's Sundial GT controls.

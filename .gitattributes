@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.blend binary
+*.bin binary
+*.ib binary
+*.webp binary
+*.jpg binary
+*.mp3 binary
+*.js linguist-language=JavaScript
+# The vendor bundle includes literal spaces and tabs inside multiline regex strings.
+**/skyloop-results-a2ui-v1.js linguist-vendored -whitespace

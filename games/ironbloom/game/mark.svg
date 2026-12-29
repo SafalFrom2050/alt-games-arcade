@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 272" fill-rule="evenodd">
+ <title>Ironbloom</title>
+ <defs>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#ffdf9b"/><stop offset=".08" stop-color="#ffffeb"/><stop offset=".44" stop-color="#fff3cc"/><stop offset=".48" stop-color="#e39253"/><stop offset=".5" stop-color="#d67541"/><stop offset=".95" stop-color="#ffd090"/><stop offset="1" stop-color="#ffd996"/>
+  </linearGradient>
+  <linearGradient id="rose" x2=".08" y2="1">
+    <stop stop-color="#fffedf"/><stop offset=".1" stop-color="#ffce87"/><stop offset=".45" stop-color="#ff9458"/><stop offset=".5" stop-color="#ff6d4c"/><stop offset=".85" stop-color="#e34b45"/><stop offset="1" stop-color="#ff8063"/>
+  </linearGradient>
+  <path id="slab" d="M98 37h65v18h-16v56h16v19H98v-19h15V55H98Zm76 0h82l13 13v32l-16 12 16 17h6v19h-34l-20-32h-9v32h-38v-19h8V55h-8Zm38 21v20h25V58ZM298 37h60l17 16v60l-17 17h-60l-17-17V53Zm19 21-5 5v42l5 5h22l5-5V63l-5-5Zm69-21h38l31 47V55h-9V37h46v18h-8v75h-30l-31-47v29h8v18h-45v-18h8V55h-8Z"/>
+  <path id="garden" d="M20 142h88l15 14v22l-12 10 13 9v26l-15 15H20v-20h8v-56h-8Zm40 20v18h30v-18Zm0 37v19h31v-19Zm74-57h50v20h-10v54h27v-16h22v38h-89v-20h8v-56h-8ZM250 142h59l16 16v64l-16 16h-59l-16-16v-64Zm19 21-5 5v44l5 5h21l5-5v-44l-5-5ZM441 142h32l23 33 22-33h32v20h-6v56h6v20h-40v-20h5v-33l-19 28-20-28v33h5v20h-40v-20h6v-56h-6Z"/>
+  <g id="assembly"><use href="#slab"/><use href="#garden"/><circle cx="382" cy="190" r="48"/></g>
+  <g id="petal"><path fill="#ff855c" d="M-4-7Q-28-38 0-57 26-36 4-7Z"/><path fill="#ffd588" d="M0-55Q12-35 0-20-12-35 0-55Z"/></g>
+  <g id="wheat">
+    <path fill="#d6854c" d="M66 141 17 63l47 17 20-54 6 70-10 31z"/>
+    <path fill="#ffbf75" d="m60 111-30-35 38 18 13-40-3 55-12 17z"/>
+    <path fill="#8c4544" d="m23 135-9-21 26 2 22 18z"/>
+  </g>
+ </defs>
+ <path fill="#381a26" d="m14 137 59-10 9-98 203-14 208 12 3 93 63 21-4 105-254 13-289-12z"/>
+ <path fill="#f58b5d" d="M100 25 231 17l-9-9 50 5 11-10 12 10 52-5-11 9 143 8zM50 252l178 1 39 9-4-9 20-1 20 1-4 9 39-9 176-1-231 16z"/>
+ <use href="#wheat"/><use href="#wheat" transform="translate(566) scale(-1 1)"/>
+ <g stroke-linejoin="bevel">
+  <use href="#assembly" stroke="#3c1521" stroke-width="14" fill="#481f28" transform="translate(0 6)"/>
+  <use href="#assembly" stroke="#421f2b" stroke-width="10" fill="#321725"/>
+  <use href="#slab" fill="url(#steel)" stroke="#ffde93" stroke-width="2"/>
+  <use href="#garden" fill="url(#rose)" stroke="#ffc071" stroke-width="2"/>
+ </g>
+ <g transform="translate(382 190)">
+  <circle r="48" fill="none" stroke="#ff8565" stroke-width="7" stroke-dasharray="15 10.13" transform="rotate(-9)"/>
+  <circle r="41" fill="#381827" stroke="#fdd082" stroke-width="4"/>
+  <g transform="scale(.67)">
+   <use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+  </g>
+  <circle r="11" fill="#541e2b"/>
+  <circle r="7" fill="#75f8e1"/>
+ </g>
+ <g fill="#762c2b"><circle cx="106" cy="45" r="3"/><circle cx="155" cy="45" r="3"/><circle cx="106" cy="121" r="3"/><circle cx="155" cy="121" r="3"/></g>
+</svg>

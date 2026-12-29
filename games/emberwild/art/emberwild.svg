@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 300" fill-rule="evenodd">
+  <title>Emberwild</title>
+  <defs>
+   <linearGradient id="sun" x2=".04" y2="1">
+     <stop stop-color="#fffef1"/><stop offset=".35" stop-color="#fff2af"/><stop offset=".78" stop-color="#ffc05c"/><stop offset="1" stop-color="#ff8446"/>
+   </linearGradient>
+   <linearGradient id="grove" x2="0" y2="1">
+     <stop stop-color="#fff5a3"/><stop offset=".42" stop-color="#d8fa8e"/><stop offset="1" stop-color="#56dca0"/>
+   </linearGradient>
+   <path id="leaf" d="M0 0Q-11-27 29-38 31-18 12-7L5-4Q9-17 17-23 3-16 0 0Z"/>
+   <path id="E" d="M0 43Q47 33 95 30L89 60Q80 45 68 48L43 51 41 78Q65 77 73 66L70 101Q61 91 41 94L39 126Q76 122 92 101L85 138 1 149Q13 138 13 121L16 65Q17 51 0 43Z"/>
+   <path id="M" d="m103 31 38-1 28 63 31-69 37 1q-10 7-10 20l4 54q0 18 12 26l-48 2q10-8 8-23l-2-46-34 74-8-6-28-61-3 42q-2 16 9 23l-39 5q11-11 12-26l5-57q1-10-12-20Z"/>
+   <path id="B" d="M240 25Q259 23 284 23 337 23 333 49 332 65 311 70 340 73 340 97 339 130 291 127L241 125Q253 116 253 101L253 50Q253 34 240 25ZM280 38V65Q304 65 304 51 304 36 280 38ZM280 79V111Q311 116 311 95 311 78 280 79Z"/>
+   <path id="R" d="M438 31Q545 33 542 72 541 97 516 98 532 139 568 141 548 160 524 151 498 139 487 99L483 98V117Q484 132 492 139L444 134Q455 123 454 112L450 54Q449 38 438 31ZM479 51 482 84Q512 88 511 69 509 51 479 51Z"/>
+   <path id="W" d="M70 156Q82 144 103 146L154 141Q140 152 146 170L161 223 188 146 208 145 229 217 248 161Q253 147 242 139L286 143Q274 150 268 166L235 256 212 253 191 186 165 263 147 268 115 176Q108 152 70 156Z"/>
+   <path id="ILD" d="M288 160 307 173 323 160V222Q323 238 333 245L278 246Q290 238 290 222ZM332 141 383 144Q370 152 370 171L370 232Q401 233 416 212L417 258 330 245Q342 234 342 222V166Q342 149 332 141ZM416 146Q519 152 522 218 522 276 416 256Q428 245 428 226V173Q428 154 416 146ZM458 168V244Q491 244 491 215 491 178 458 168Z"/>
+   <g id="top"><use href="#E"/><use href="#M"/><use href="#B"/><use href="#E" transform="translate(346 -16) skewY(11) scale(.96 .97)"/><use href="#R"/></g>
+   <g id="bottom"><use href="#W"/><use href="#ILD"/></g>
+   <g id="all"><use href="#top"/><use href="#bottom"/></g>
+  </defs>
+  <g transform="translate(15 4) scale(.946 .99)">
+    <g fill="#70d491">
+      <use href="#leaf" transform="translate(56 38) rotate(-80) scale(.88)"/>
+      <use href="#leaf" transform="translate(72 30) rotate(-26) scale(.62)"/>
+      <use href="#leaf" transform="translate(524 49) rotate(-4) scale(1.05)"/>
+      <use href="#leaf" transform="translate(502 35) rotate(-80) scale(.55)"/>
+      <use href="#leaf" transform="translate(511 260) rotate(38)"/>
+      <use href="#leaf" transform="translate(123 245) rotate(-112) scale(1.18)"/>
+    </g>
+    <path d="M40 206Q51 285 145 277C258 268 296 236 504 279 382 249 288 241 172 267 63 290 29 194 87 195 111 195 96 229 80 213 91 242 118 210 107 192 94 169 36 172 40 206Z" fill="#82df9b"/>
+    <use href="#all" stroke-width="13" stroke-linejoin="round" stroke="#123935" fill="#123935" transform="translate(0 6)"/>
+    <use href="#all" stroke-width="9" stroke-linejoin="round" stroke="#122c32" fill="#183632"/>
+    <use href="#top" fill="url(#sun)"/>
+    <use href="#bottom" fill="url(#grove)"/>
+    <path d="M308 103C313 122 292 122 299 140 292 137 288 132 291 125Q267 149 307 166C348 149 317 113 308 103Z" fill="#ff7040" stroke-linejoin="round" stroke="#253131" stroke-width="5"/>
+    <path d="M310 131Q309 139 301 146 298 153 307 159 322 153 310 131Z" fill="#fff49c"/>
+    <g fill="#fffcc9">
+      <path d="M40 144Q43 163 56 164 43 166 40 184 38 166 23 164 37 163 40 144ZM545 160Q548 181 562 181 548 185 545 202 543 185 529 181 543 179 545 160Z"/>
+      <circle cx="412" cy="182" r="4"/><circle cx="219" cy="279" r="3"/><circle cx="331" cy="271" r="4"/>
+    </g>
+  </g>
+</svg>

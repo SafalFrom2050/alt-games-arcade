@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170e37">
+<title>Stormback</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="world" tabindex="-1" aria-label="Surf the storm serpent. Hold to crouch, drag sideways to carve, release over gold to jump. Press again to dive."></canvas>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 3 7M4 4v7h7"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M3 6h6m5 0h7M3 12h12m5 0h1M3 18h4m5 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 19h.1"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M3 17c6-3 0-12 9-12s3 9 9 12H3M12 3v2m-2 15h4"/></symbol>
+</svg>
+<section id="home">
+ <div class="tools">
+ <button data-do="help" aria-label="How to ride"><svg><use href="#help"/></svg></button>
+ <button data-do="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button>
+ </div>
+ <header>
+ <h1 aria-label="Stormback">
+ <svg viewBox="-44 -7 430 162" aria-hidden="true">
+ <defs>
+ <linearGradient id="frost" x2="0" y2="100%"><stop stop-color="white"/><stop offset=".57" stop-color="#fff"/><stop offset="1" stop-color="#93efef"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="100%"><stop stop-color="#fffaa1"/><stop offset=".52" stop-color="#ffce3d"/><stop offset="1" stop-color="#ff6b12"/></linearGradient>
+ <g id="logo">
+ <path d="M63 4H17L5 15v24h37v11H4v16h47l12-11V26H26v-7h37ZM69 4h61v17h-20v45H89V21H69ZM147 4h43l9 9v41l-12 12h-44l-8-9V16Zm9 17v28h22V21ZM206 4h53l10 10v21l-11 9 14 22h-24l-12-20h-9v20h-21Zm21 16v12h21V20ZM277 4h24l18 26 18-26h23v62h-21V34l-20 27-20-27v32h-22Z" fill="url(#frost)" fill-rule="evenodd"/>
+ <path fill="url(#heat)" fill-rule="evenodd" d="M36 71h64l9 8v17l-9 9 9 6v19l-12 10H36Zm24 15v12h25V86Zm0 26v12h25v-12ZM112 140l26-69h38l17 69h-25l-2-11h-25l-4 11Zm34-27h17l-5-25h-3ZM210 71h58v19h-45v31h45l-14 19h-48l-9-9V84ZM275 71h23v28l26-28h29l-33 33 31 36h-31l-22-28v28h-23Z"/>
+ </g>
+ </defs>
+ <g transform="translate(13 1) skewX(-13)"><use href="#logo" stroke="#120e36" stroke-width="10" transform="translate(0 6)"/><use href="#logo" stroke="#171331" stroke-width="7"/><use href="#logo"/>
+ <path d="m-33 73 83-5-21 13H-9zm-9 18h69v6H-3zm402-26 37-5-35 14z" fill="#fff6cd"/>
+ <path d="m14 67 146-5-7 7 29 1-87 10 8-9z" fill="#fff"/>
+ </g></svg></h1>
+ </header>
+ <footer><div id="place"></div><div id="mission"></div>
+ <button class="go" data-do="brief" id="adventure">Begin journey</button>
+ <div class="pair"><button data-do="map">World map</button><button data-do="arcade">Quick ride</button></div>
+ </footer>
+</section>
+<section id="hud" hidden>
+ <div class="tools">
+ <button data-do="retry" aria-label="Retry"><svg><use href="#again"/></svg></button>
+ <button data-do="pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+ </div>
+ <div id="points"></div>
+ <div id="progress"><i></i><svg><use href="#bell"/></svg></div>
+ <div id="call" hidden></div>
+ <div id="speed"></div>
+ <div id="hint"></div>
+ <div id="objective" hidden></div><div id="aim" hidden aria-hidden="true"><i></i><b></b></div>
+</section>
+<section id="film" hidden>
+  <strong id="filmTitle">Replay</strong>
+  <div class="tools">
+    <button data-do="rate" aria-label="Change replay speed" id="rate">1×</button>
+    <button data-do="closeFilm">Done</button>
+  </div>
+  <div id="filmTrack"><i></i></div>
+</section>
+<dialog id="panel" aria-labelledby="label"></dialog>
+<div id="warning" role="alert" hidden></div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

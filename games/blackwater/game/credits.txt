@@ -1,0 +1,5 @@
+BLACKWATER · The Three Keys
+An original game for the Web Games Portal.
+Original ship, creature and island meshes, cloth insignia, cloud panorama, ocean shaders, game design and synthesized effects created for this game.
+Shared runtime helpers from the local Skyloop project: skyloop-mobile.js, skyloop-game-ui.js, skyloop-results.js and skyloop-results-a2ui-v1.js.
+Original score “Wind at Marigold” made with OpenAI Sound and edited for looping. Local playback uses the bundled music.js and theme modules.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102126">
+<title>Gravity Rushdown</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-summit" viewBox="0 0 28 24"><path d="M1 21 11 4l4 6 3-4 9 15zM7 12l5 1 3-3 3 4 3-2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-recover" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 8M4 4v6h6"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path stroke-width="3.5" d="M4 4l8 8-8 8M14 4l8 8-8 8"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M9 4v4m6 2v4m-6 2v4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.01"/></symbol>
+  <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2" transform="rotate(-25 12 12)"/><path d="M13 17l2-.8"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6m-7 6 5-3m4 0 5 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M5 11a8 8 0 1 1 1 6M2 7l3 5 5-3"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><path stroke-width="3" d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="i-pump" viewBox="0 0 24 24"><path stroke-width="3" d="m4 4 8 5 8-5M4 11l8 5 8-5M4 21h16"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M5 2l4 8m10-8-4 8M10 2l2 4 2-4"/><circle cx="12" cy="15" r="6.5"/></symbol>
+</svg>
+<main id="stage">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <section id="title" hidden>
+    <nav class="tools">
+      <button data-go="help" aria-label="How to ride"><svg><use href="#i-help"/></svg></button>
+      <button data-go="settings" aria-label="Settings"><svg><use href="#i-cog"/></svg></button>
+    </nav>
+    <div id="mast">
+      <div id="tag"><svg><use href="#i-summit"/></svg> Mountain bike series</div>
+      <h1 aria-label="Gravity Rushdown"></h1>
+      <div id="launch">
+        <button data-go="quick" class="cta">Ride now<svg><use href="#i-go"/></svg></button>
+        <button data-go="trails"><svg><use href="#i-summit"/></svg>Trail map</button>
+        <button data-go="shop"><svg><use href="#i-wheel"/></svg>Garage</button>
+      </div>
+    </div>
+  </section>
+  <section id="deck" hidden tabindex="0" aria-label="Drag left or right to steer. Hold Pump, release at a ramp. Tap Flip in the air. Keyboard arrows, Space, F and Shift.">
+    <nav class="tools">
+      <button data-go="recover" aria-label="Recover"><svg><use href="#i-recover"/></svg></button>
+      <button data-go="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+    </nav>
+    <div id="stat"><span></span><strong></strong><small></small></div>
+    <div id="ribbon"><span></span><b></b><i></i></div>
+    <aside id="speed"><b></b><span>km/h</span></aside>
+    <div id="steer"><i>‹</i><em></em><i>›</i></div>
+    <div id="actions">
+      <button data-pad="flip"><svg><use href="#i-flip"/></svg>Flip</button>
+      <button data-pad="brake"><svg><use href="#i-brake"/></svg>Brake</button>
+      <button data-pad="pump"><svg><use href="#i-pump"/></svg>Pump</button>
+    </div>
+    <div id="toast" role="status" hidden><b></b><span></span></div>
+    <div id="hint" hidden></div>
+  </section>
+  <section id="movie" aria-label="Run replay" hidden>
+    <header><div><b id="film-label">Run replay</b><span id="film-time"></span></div>
+      <button data-go="film-best"><svg><use href="#i-flip"/></svg>Highlight</button>
+      <button data-go="skip">Done<svg><use href="#i-go"/></svg></button>
+    </header>
+    <nav aria-label="Replay controls">
+      <button data-go="film-toggle" aria-label="Pause replay"><svg><use href="#i-pause"/></svg></button>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Replay position">
+      <button data-go="film-rate" aria-label="Playback speed">Auto</button>
+      <button data-go="film-cam" aria-label="Change camera"><svg><use href="#i-camera"/></svg><span>Orbit</span></button>
+    </nav>
+  </section>
+  <dialog id="sheet" aria-labelledby="head"></dialog>
+  <div id="boot" role="status">Loading the mountain…</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

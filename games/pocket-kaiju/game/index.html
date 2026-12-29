@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#231b3a">
+<title>Pocket Kaiju</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="bay" aria-label="Pocket Kaiju">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="hud" aria-label="Drag to move Mochi" tabindex="0"></canvas>
+<section id="home" hidden>
+  <div class="tools">
+    <button data-act="help" class="round" aria-label="How to play" data-ico="help"></button>
+    <button id="circuit" data-act="circuit" hidden><span data-ico="crown"></span>Guardian Run</button>
+    <button data-act="settings" class="round" aria-label="Settings" data-ico="gear"></button>
+  </div>
+  <div id="logo">
+    <svg viewBox="0 0 354 157" role="img" aria-label="Pocket Kaiju">
+      <defs>
+        <linearGradient id="sunburst" x1="0" x2=".15" y1="0" y2="1">
+          <stop stop-color="#fff994"/><stop offset=".55" stop-color="#ffdb41"/><stop offset="1" stop-color="#ff9138"/>
+        </linearGradient>
+        <g id="letters" stroke-linejoin="round">
+          <path d="M31 56L55 54 54 90 83 48 108 49 78 91 106 133 76 132 53 104 52 136 27 137Z"/>
+          <path fill-rule="evenodd" d="M92 133L122 48 157 48 173 135 146 134 144 118 124 119 118 134ZM129 99L143 99 139 68Z"/>
+          <path d="M180 49L206 50 201 134 173 135Z"/>
+          <path d="M232 57L261 55 260 106Q259 138 230 138L211 134 209 109Q235 121 234 100Z"/>
+          <path d="M268 55L293 53 293 104Q297 119 306 105L312 55 338 56 329 116Q322 144 286 136Q265 133 265 112Z"/>
+        </g>
+      </defs>
+      <g transform="rotate(-4 177 84)">
+        <path fill="#ff4556" stroke="#251b3d" stroke-width="7" stroke-linejoin="round" d="M30 83L9 53 57 64 42 34 108 60 274 62 326 28 318 65 349 50 321 107 339 136 240 131 123 132 12 145 47 112 5 92Z"/>
+        <use href="#letters" y="7" stroke="#251b3d" stroke-width="14" fill="#261d40"/>
+        <use href="#letters" stroke="#251b3d" stroke-width="13" fill="#251b3d"/>
+        <use href="#letters" y="4" fill="#eb494d"/>
+        <use href="#letters" fill="url(#sunburst)" stroke="#fff69a" stroke-width="2"/>
+        <g transform="translate(178 43) skewX(-10)">
+          <text text-anchor="middle" style="font:1000 46px Arial Black,Arial,sans-serif;letter-spacing:2px;paint-order:stroke;stroke-linejoin:round" stroke="#251b3d" stroke-width="12" fill="#fff8e2">POCKET</text>
+        </g>
+        <path fill="#fff" d="M304 38l4 12 12 4-12 4-4 13-4-13-12-4 12-4zm-275 76 3 9 9 3-9 3-3 10-3-10-9-3 9-3z"/>
+      </g>
+    </svg>
+  </div>
+  <div id="launch">
+    <div class="destination">
+      <button data-act="prev" aria-label="Previous city" data-ico="left"></button>
+      <button id="city" data-act="atlas"></button>
+      <button data-act="next" aria-label="Next city" data-ico="right"></button>
+    </div>
+    <button class="primary" data-act="tour"><span data-ico="play"></span>Rampage</button>
+    <div class="split">
+      <button data-act="rush"><span data-ico="clock"></span>75s Rush</button>
+      <button data-act="free"><span data-ico="cube"></span>Sandbox</button>
+      <button data-act="book" aria-label="Collection" data-ico="book"></button>
+    </div>
+  </div>
+</section>
+<section id="play" hidden aria-label="Game controls">
+  <div id="top">
+    <div id="vital">
+      <div class="line"><span id="height"></span><span id="hp"></span></div>
+      <div class="meter"><div id="fill"></div></div>
+    </div>
+    <div id="clock"></div>
+    <button class="round" data-act="pause" aria-label="Pause" data-ico="pause"></button>
+  </div>
+  <div id="buttons">
+    <button id="power" hidden><span data-ico="fire"></span><small>Blaze</small></button>
+    <button id="fling"><span data-ico="fling"></span><small>Throw</small></button>
+    <button id="stomp"><span data-ico="foot"></span><small>Stomp</small></button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+</section>
+<div id="photo" hidden><button data-act="photoExit" data-ico="back" aria-label="Back"></button><button data-act="clean" data-ico="eye" aria-label="Hide controls"></button></div>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<p id="status" hidden role="alert"></p>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

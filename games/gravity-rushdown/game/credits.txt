@@ -1,0 +1,5 @@
+Gravity Rushdown
+Original course designs, procedural alpine scenery, geometry, animation, interface lettering and synthesized bicycle sound effects created for this game.
+Shared Skyloop mobile, game UI and results helpers from the portal workspace, retained with their embedded notices.
+Original score “Fall Line” made with OpenAI Sound and edited for looping for Gravity Rushdown.
+All visuals, music, effects and code are bundled for offline play.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103c38">
+<title>Tiny World · The Silent Bell</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="game" aria-label="Tiny World">
+  <canvas id="garden" aria-hidden="true"></canvas>
+  <canvas id="glass" tabindex="-1" aria-label="Garden view. Move with your left thumb or WASD. Drag the right side to look. Tap the objective to face it."></canvas>
+  <section id="start" hidden>
+    <div class="utilities">
+      <button class="circle" data-act="help" aria-label="How to play" data-icon="help"></button>
+      <button class="circle" data-act="settings" aria-label="Settings" data-icon="gear"></button>
+    </div>
+    <h1 aria-label="Tiny World · The Silent Bell">
+      <span class="tiny">Tiny</span><span class="world">World</span>
+      <span class="legend">The silent bell</span>
+    </h1>
+    <div id="entry">
+      <button class="gold" data-act="play" id="play"></button>
+      <button data-act="race" id="event"></button>
+    </div>
+  </section>
+  <section id="hud" hidden aria-label="Explorer controls">
+    <div id="health"></div>
+    <div class="utilities">
+      <button class="circle" data-act="map" aria-label="Field guide" data-icon="map"></button>
+      <button class="circle" data-act="pack" aria-label="Pack and crafting" data-icon="pack"></button>
+      <button class="circle" data-act="pause" aria-label="Pause" data-icon="pause"></button>
+    </div>
+    <button id="quest" data-act="focus" aria-description="Turn towards the objective"></button>
+    <div id="hint" role="status"></div>
+    <div id="pads">
+      <button class="circle" data-hold="strike"></button>
+      <button class="circle" data-hold="leap"></button>
+      <button class="circle" data-hold="boost" hidden></button>
+    </div>
+    <button id="use" class="gold" data-act="use" hidden></button>
+    <button id="drink" class="circle" aria-label="Drink dew tonic" data-act="heal" data-icon="dew" hidden></button>
+  </section>
+  <div id="loading" role="status">Waking the garden…</div>
+  <dialog id="sheet" aria-labelledby="heading"></dialog>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112538">
+<title>Sundial GT · Five Islands</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-6h12l2 6 2 2v6H2v-6zM5 10h14m-14 4h2m10 0h2M5 19v1m14-1v1"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-trails" viewBox="0 0 24 24"><path d="m2 19 8-15 8 15zM14 11l3-5 6 13h-5M7 10l3 2 3-2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-recover" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 8M4 4v6h6"/></symbol>
+  <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.6" transform="rotate(-22 12 12)"/><path d="m13 17 2-.8"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M9 4v4m6 2v4m-6 2v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V4q4-2 8 0t8 0v10q-4 2-8 0t-8 0"/><path d="M9 4v10m6-9v10M4 9q4-2 8 0t8 0" stroke-width="1.5"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 24 24"><path d="m2 7 20-5M12 5v4m-7 7h14M12 10v6"/><rect x="4" y="9" width="16" height="12" rx="3"/></symbol>
+  <symbol id="i-tour" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="7" r="3"/><path d="M9 17h8a2.5 2.5 0 0 0 0-5H7a2.5 2.5 0 0 1 0-5h8"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.7"/><path d="m3 17 5-4 3 2 5-5 5 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 9q0 5-7 13Q5 14 5 9a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><path d="M6 21c-6-4 8-5 2-9m9 9c-6-4 8-5 2-9M5 10l2-6h10l2 6zM5 11v2m14-2v2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5.5 1.5c-.8 1.3-2.5 1.4-2.5 3.2M12 17h.01"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 1.8 4.8 5.4l1 5.3c.6 3-2 4.2-4 2.1l-3.1-3.4H9.3l-3.1 3.4c-2 2.1-4.6.9-4-2.1l1-5.3C4 7.8 5 6 8 6Z"/><path d="M6 11h4M8 9v4m6-1h.1m2.9-2h.1"/></symbol>
+</svg>
+<main id="bay" aria-label="Sundial GT">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="drive" aria-hidden="true"></canvas>
+  <canvas id="hud" tabindex="0" aria-label="Drive. Steer with your left thumb and use the pedals on the right, or drag up and sideways. Keyboard players can use WASD or arrows, Space to slide, M for map and P to pause. On a controller use the left stick, right trigger for gas and left trigger to brake."></canvas>
+  <div id="cockpit" hidden>
+    <button id="radar" aria-label="Island map" data-action="map"><canvas id="mini"></canvas><span><svg><use href="#i-map"/></svg><b id="views">1/8</b></span></button>
+    <div class="utilities">
+      <button data-action="tilt" id="tilt" aria-label="Tilt steering" aria-pressed="false"><svg><use href="#i-tilt"/></svg></button>
+      <button data-action="recover" aria-label="Recover"><svg><use href="#i-recover"/></svg></button>
+      <button data-action="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+    </div>
+    <button id="cruise" data-action="convoy" hidden></button>
+    <button id="offer" data-action="interact" hidden></button>
+    <button id="memento" data-action="album" aria-label="View postcards" hidden>
+      <canvas width="208" height="100"></canvas><span></span>
+    </button>
+    <div id="pads">
+      <button data-pedal="slide"><svg><use href="#i-slide"/></svg>Slide</button>
+      <button data-pedal="brake"><i></i>Brake</button>
+      <button data-pedal="gas"><i></i>Gas</button>
+    </div>
+  </div>
+  <section id="launch" hidden aria-labelledby="title">
+    <div class="intro">
+      <div class="isola"><span class="sun"></span> Five islands</div>
+      <h1 id="title">SUNDIAL <em>GT</em></h1>
+      <div class="stripe"></div>
+      <div class="launch-actions">
+        <button class="primary" data-action="free" aria-label="Free drive"><svg><use href="#i-play"/></svg>Free drive</button>
+        <button data-action="events"><svg><use href="#i-flag"/></svg>Events</button>
+        <button data-action="map"><svg><use href="#i-map"/></svg>Island map</button>
+        <button data-action="workshop"><svg><use href="#i-car"/></svg>Garage</button>
+        <button data-action="trails"><svg><use href="#i-trails"/></svg>Trails</button>
+      </div>
+    </div>
+    <div class="utilities">
+      <button id="pad-check" aria-label="Controller settings and test" title="Controller settings and test" data-action="controller"><svg><use href="#i-pad"/></svg></button>
+      <button aria-label="How to drive" data-action="help"><svg><use href="#i-help"/></svg></button>
+      <button aria-label="Settings" data-action="settings"><svg><use href="#i-settings"/></svg></button>
+    </div>
+  </section>
+  <div id="loading" role="status"><span class="sun"></span><strong>Sundial <em>GT</em></strong><span>Opening Isola di Sole…</span></div>
+  <div class="sr-only" id="announcer" role="status"></div>
+  <dialog id="sheet" aria-labelledby="panel-title"></dialog>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

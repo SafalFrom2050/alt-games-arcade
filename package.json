@@ -1,0 +1,23 @@
+{
+  "name": "alt-games-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Twelve standalone WebGL games for touchscreens and desktop browsers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SafalFrom2050/alt-games-arcade.git"
+  },
+  "scripts": {
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs && node --test --test-reporter=spec \"games/*/tests/*.test.mjs\" \"tools/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  }
+}

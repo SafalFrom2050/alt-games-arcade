@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09253f">
+<title>Skywake</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="hud" tabindex="0" aria-label="Skywake. Drag to steer, climb or dive. Arrow keys or WASD, Space for dash, F for fire, M for map and P for pause."></canvas>
+<div id="controls" hidden>
+ <div id="utilities">
+  <button class="compass glass" data-do="map" aria-label="World map"></button>
+  <button id="challenge" data-do="events">Challenges</button>
+  <button class="glass pause" data-do="pause" aria-label="Pause"></button>
+ </div>
+ <button id="launch" data-do="fly">Drag to fly</button>
+ <div id="pads" hidden>
+  <button data-pad="dash" aria-label="Dash"></button>
+  <button data-pad="fire" aria-label="Breathe fire"></button>
+ </div>
+ <button id="dock" data-do="visit" hidden>Circle Haven</button>
+ <div id="home" hidden>
+  <button data-do="sanctuary">Sanctuary</button>
+  <button data-do="depart">Take off</button>
+ </div>
+ <button id="rescue" data-do="recover" hidden>Recover</button>
+</div>
+<div id="photo" hidden>
+ <div>
+  <button data-view="back">Back</button>
+  <button data-view="hide">Hide</button>
+ </div>
+ <section>
+  <span>Drag to orbit</span>
+  <div>
+   <button data-view="out" aria-label="Zoom out">−</button>
+   <button data-view="angle">Angle</button>
+   <button data-view="reset">Reset</button>
+   <button data-view="in" aria-label="Zoom in">+</button>
+  </div>
+ </section>
+</div>
+<div id="message" role="status">Opening the valley…</div>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
