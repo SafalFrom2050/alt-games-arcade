@@ -84,30 +84,55 @@ def hood():
         stitches('Head',lambda t:line(t)+V((0,0,.005)),22,.0024,mat='Copper')
         j='Ear'+side
         leaf('Leaf ear','Shadeleaf',j,(0,0,-1),
-             lambda t:(s*(.272+.211*t),1.203+.136*t*t+.032*sin(t*pi),-.051-.052*sin(t*pi)),.079)
+             lambda t:(s*(.272+.211*t),1.21+.163*t*t+.021*sin(t*pi),-.124-.075*sin(t*pi)),.088)
+    # A soft seed husk frames the face. Keep the cheek clear of the glove
+    # and leave room for each leaf ear to fold back independently.
+    for j in range(17):
+        a=j*tau/17
+        r=.072+.008*cos(3*a)
+        orb('Cottonwood tuft','Fleece','Head',(.265*sin(a),H+.227*cos(a),-.222+.013*cos(a)),
+            (r,.071,.052),10,6,(.017,.079*sin(a),-a-.315),.983)
     orb('Velvet face','Face','Head',(0,H,-.132),(.289,.239,.235),26,15)
     def z(x,y):
-        return -.132-.235*sqrt(1-(x/.289)**2-((y-H)/.239)**2)
+        return -.132-.235*sqrt(max(.005,1-(x/.289)**2-((y-H)/.239)**2))
+    def inlay(name,color,x,y,w,h,d,n):
+        def pt(a,b):
+            u=x+w*cos(a)*cos(b)
+            v=y+h*sin(a)*cos(b)
+            return u,v,z(u,v)-d-.006*sin(b)
+        loft(name,color,'Head',[[pt(0,-pi*.5)]]+[[pt(a,b) for a in circle(n)] for b in (-.72,0,.72,1.24)]+[[pt(0,pi*.5)]])
     for s in (-1,1):
         x=s*.127
-        orb('Firefly eye','Eye','Head',(x,1.373,z(x,1.373)-.004),(.048,.078,.021),16,10,(.158,-s*.396,0))
-        for i,(u,y,r) in enumerate([(.172,1.274,.014),(.208,1.294,.0103)]):
-            orb('Freckle','Freckle','Head',(s*u,y,z(u,y)-.001),(r,r,.006),8,5,(-.194,-s*.64,0))
-    smile=[]
-    for j in range(11):
-        x=(j-5)*.00859
-        y=1.263+.021*(j/5-1)**2
-        smile.append((x,y,z(x,y)-.001))
-    tube('Seed smile','Smile','Head',smile,.0068,6)
-    for p in [smile[0],smile[-1]]:
-        bead('Smile dimple','Smile','Head',p,.0069)
+        inlay('Firefly eye','Eye',x,1.373,.059,.074,.008,16)
+        inlay('Honey iris','Iris',x-.005,1.377,.043,.058,.015,14)
+        inlay('Firefly pupil','Pupil',x-.009,1.383,.031,.047,.023,13)
+        inlay('Sun in eye','Twinkle',x-.024,1.407,.013,.015,.032,9)
+        inlay('Leaf in eye','Twinkle',x+.014,1.355,.006,.006,.031,7)
+        for u,y,r in [(.133,1.267,.009),(.153,1.245,.01),(.17,1.27,.013),(.196,1.258,.0086),(.202,1.285,.008)]:
+            orb('Freckle','Freckle','Head',(s*u,y,z(u,y)-.002),(r,r,.007),7,4,(-.194,-s*.64,0))
+    # Curved upper lip and a peach-coloured tongue. The same smile contour
+    # carries all the expression controls in Blender and in WebGL.
+    def grin(name,mat,contour,depth):
+        rows=[]
+        for x,lo,hi in contour:
+            v=.5*(lo+hi)
+            row=[]
+            for a in circle(8):
+                y=v+(hi-lo)*.5*cos(a)
+                row.append((x,y,z(x,y)-depth-.004*sin(a)))
+            rows.append(row)
+        loft(name,mat,'Head',rows)
+    grin('Seed smile','Smile',[(-.056,1.294,1.297),(-.046,1.259,1.29),(-.03,1.235,1.287),(-.009,1.227,1.285),
+          (.011,1.228,1.286),(.03,1.235,1.288),(.047,1.259,1.293),(.059,1.298,1.3)],.008)
+    grin('Seed smile light','Tongue',[(-.041,1.249,1.252),(-.024,1.236,1.259),(-.007,1.233,1.263),
+          (.014,1.234,1.262),(.027,1.239,1.26),(.042,1.253,1.254)],.014)
 
 def cap():
     def ripple(a):
-        return .164*cos(a)+.022*cos(2*a)+.021*sin(3*a+.38)+.009*cos(6*a+.1)
+        return .131*cos(a)+.018*cos(2*a)+.012*sin(3*a+.38)+.043*cos(6*a+1.067)
     def top(a,t):
-        r=.515*sin(t*1.459)*(.827+.173*t**5)
-        r*=1+.022*sin(4*a+.3)*t**3+.018*sin(2*a-.32)
+        r=.567*sin(t*1.459)*(.812+.188*t**5)
+        r*=1+.046*sin(4*a+.3)*t**3+.018*sin(2*a-.32)
         y=1.897-.396*(1-cos(t*1.35))/(1-cos(1.35))+ripple(a)*t**1.89
         return V((r*sin(a)+.018*(1-t),y,-r*cos(a)*.987-.012*(1-t)))
     def normal(a,t):
@@ -115,7 +140,7 @@ def cap():
         U=top(a+.0001,t)-top(a-.0001,t)
         return U.cross(T).normalized()
     # Flared crown rolls into a stitched golden edge and a pleated lining.
-    loft('Poppy cap','Hat','Cap',[[top(0,0)]]+[[top(a,t/13) for a in circle(40)] for t in range(1,14)])
+    loft('Poppy cap','Hat','Cap',[[top(0,0)]]+[[top(a,t/13) for a in circle(48)] for t in range(1,14)])
     rim=[]
     for a in circle(48):
         p=top(a,1)
@@ -136,11 +161,25 @@ def cap():
         gills.append(row)
     loft('Fluted lining','Lining','Cap',gills)
     # Raised, fitted cream appliques follow the actual cap curvature.
-    spots=[
-        (.21,.366,.031),(-.56,.51,.063),(.77,.683,.066),(1.49,.43,.043),
-        (-1.06,.746,.034),(-1.73,.617,.072),(2.06,.654,.043),(2.78,.471,.069),
-        (-2.4,.43,.04),(-2.804,.746,.063),(.13,.761,.029),(-.39,.828,.022),
-        (1.422,.839,.027),(2.48,.826,.029),(-2.035,.805,.023),(-2.111,.23,.034)]
+    spots=[(.218,.324,.034),(-.56,.534,.082),(.916,.411,.044),(-1.008,.652,.036),(-1.706,.566,.084),
+           (2.223,.612,.058),(2.892,.45,.078),(-2.41,.438,.052),(-2.804,.746,.052),
+           (.114,.74,.023),(1.427,.721,.041),(-1.963,.312,.034)]
+    # Six petals in the tangent plane of the scalloped brim.
+    for a,t,scale in [(.603,.769,1.),(-2.166,.776,.79)]:
+        n=normal(a,t)
+        origin=top(a,t)+n*.008
+        axis=(top(a+.01,t)-top(a-.01,t)).normalized()
+        up=n.cross(axis).normalized()
+        for b in circle(6):
+            radial=axis*sin(b)+up*cos(b)
+            across=n.cross(radial)
+            rows=[]
+            for k in range(7):
+                v=k/6
+                center=origin+radial*((.009+.078*v)*scale)+n*(.009*sin(v*pi))
+                rows.append([center+(across*(.024*cos(u))+n*(.013*sin(u)))*sin(v*pi)**.693*scale for u in (circle(7) if 0<k<6 else [0])])
+            loft('Daisy petal','Fleece','Cap',rows)
+        bead('Pollen','Gold','Cap',origin+n*.013,.029*scale)
     for j,(a,t,r) in enumerate(spots):
         da=r/.5*(1/(sin(t*1.459)*.87))
         dt=2*r/(top(a,t+.01)-top(a,t-.01)).length*.010
@@ -153,14 +192,14 @@ def cap():
         loft('Cream fleck','Spot','Cap',rows+[[tuft(0,0,.013)]])
     tube('Stem','Shadeleaf','Cap',[(.018,1.854,-.012),(.013,1.922,-.01),(.008,1.956,-.007)],[.027,.022,.013],8)
     leaf('Sprout • sun','Leaf','LeafA',(.42,.25,-1),
-         lambda t:(.019-.346*t+.03*sin(t*pi*1.59),1.893+.293*t+.096*sin(pi*t),-.012+.09*t*t),.098)
+         lambda t:(.019-.465*t+.033*sin(t*pi*1.59),1.891+.141*t+.123*sin(pi*t)+.049*t**12,-.012+.11*t*t),.111)
     leaf('Sprout • bud','Leaf','LeafB',(-.264,.34,-1),
-         lambda t:(.016+.217*t,1.89+.121*t+.046*sin(pi*t),-.008-.054*t),.052)
+         lambda t:(.016+.226*t,1.89+.108*t+.072*sin(pi*t),-.008-.055*t),.061)
 
 def jacket():
     # Two high side points and dipped leaf panels, like an inverted corolla.
     def hem_delta(a):
-        return .087*(1-abs(sin(2*a))**.58)
+        return .065*(1-abs(sin(3*a))**.732)
     def skirt(x,y,z,a):
         return x,y+hem_delta(a)*clamp((.676-y)/.23),z
     profile=[(.455,.25,.222),(.45,.278,.243),(.458,.296,.254),(.479,.297,.255),
@@ -249,8 +288,8 @@ def boots():
         thigh,shin,foot = 'Leg'+side,'Shin'+side,'Boot'+side
         joint=(thigh,shin,lambda x,y,z:(.388-y)*8.64)
         tube('Knee','Trouser',joint,[(s*.121,.50,.002),(s*.126,.433,0),(s*.134,.341,-.009),(s*.138,.274,.002),(s*.143,.197,.004)],
-             [.095,.108,.087,.079,.074],12)
-        orb('Knickers','Trouser',thigh,(s*.12,.462,0),(.136,.117,.143),11,6)
+             [.095,.108,.088,.079,.074],12)
+        orb('Knickers','Biscuit',thigh,(s*.12,.448,0),(.141,.139,.154),13,7,power=.81)
         tube('Boot shaft','Oak',shin,[(s*.141,.094,0),(s*.142,.142,0),(s*.14,.219,.002),(s*.137,.267,.003)],
              [.091,.096,.097,.096],12)
         def ankle(x,y,z,a):
@@ -316,18 +355,21 @@ def satchel():
         tube('Scroll strap','Oak','Pack',[(s*x,.964,.267) for x in [.109,.116,.153,.161]],
              [.082,.092,.092,.082],14)
         buckle('Scroll buckle','Pack',(s*.135,.924,.352),.027,.022,.0068)
-    for j in range(4):
-        a=tau*j/4
-        orb('Leaf clasp','Gold','Pack',(.055*sin(a),.791+.055*cos(a),.415),(.025,.046,.008),7,5,(0,0,-a))
-    tube('Bezel','Bright gold','Pack',[(.049*sin(a),.791+.049*cos(a),.427) for a in circle(18)],
-         .009,6,True,up=(0,0,1))
-    orb('Compass pearl','Dew','Pack',(0,.791,.428),(.046,.046,.034),14,8)
-    bead('Dew glint','Glint','Pack',(-.013,.808,.457),.009)
-    # A letter tucks over the flap when carrying a timed Night Post delivery.
-    orb('Express mail','Parchment','Parcel',(0,.86,.448),(.154,.073,.013),14,9,(0,0,.12),.28)
+    # A heart-stamped letter is readable from the follow camera. A live
+    # Night Post delivery has its own blue envelope and a bright postmark.
+    orb('Sealed letter','Parchment','Pack',(0,.771,.411),(.172,.106,.018),16,8,(0,0,-.059),.289)
     for s in (-1,1):
-        tube('Letter fold','Copper','Parcel',[(s*.149,.918+s*.019,.462),(0,.848,.465)],.005,4)
-    bead('Wax seal','Seal','Parcel',(0,.845,.465),.027)
+        tube('Fold','Copper','Pack',[(s*.164,.862-s*.01,.43),(s*.077,.804-s*.005,.432),(0,.756,.432)],.0046,6)
+        tube('Bottom fold','Ginger','Pack',[(s*.156,.68-s*.01,.428),(s*.08,.759-s*.005,.43)],.0033,5)
+    def heart(a,r,d):
+        return (.062*r*sin(a)**3,.778+r*.00352*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a)),d)
+    loft('Strawberry wax','Seal','Pack',[[heart(a,r,d)for a in circle(22)] for r,d in [(.82,.426),(1,.438),(1,.449),(.816,.457),(.633,.452)]])
+    tube('Seal impression','Raspberry','Pack',[heart(a,.678,.456) for a in circle(20)],.0046,5,True,up=(0,0,1))
+    orb('Express mail','Blue mail','Parcel',(0,.875,.452),(.169,.072,.015),14,8,(0,0,.111),.28)
+    for s in (-1,1):
+        tube('Letter fold','Parchment','Parcel',[(s*.161,.933+s*.017,.467),(0,.861,.47)],.005,4)
+    bead('Express badge','Bright gold','Parcel',(0,.86,.472),.034)
+    bead('Express glint','Dew','Parcel',(0,.86,.495),.017)
 
 def tools():
     # A faceted thorn blade in a guard of two unfurling leaves.

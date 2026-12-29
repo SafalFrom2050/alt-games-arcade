@@ -8,15 +8,19 @@ export function rig(model,root,pose){
  }
  return {mat,joints}
 }
+// Lead with a bent wrist and a staggered stance. Breathing drives the guard,
+// while the back foot and cloth pick up a second, quicker beat.
 export function idle(t,boss){
- const b=S(t*(boss?1.93:2.7))
- const pose={chest:[.08+b*.035,.21+.07*b,0,0,b*.034,0],head:[-.04+b*.02,-.22,0],rotor:[0,0,t*.72]}
- for(let s of [-1,1]){
-   pose['arm'+s]=[-.16-.07*b+.16*s,0,s*.18]
-   pose['elbow'+s]=[boss?-.51:-1.05,.04*s,0]
-   pose['hip'+s]=[-.25+.23*s,0,s*.05]
-   pose['knee'+s]=[.48-.17*s,0,0]
-   pose['foot'+s]=[-.23-.06*s,s*.17,0]
+ const b=S(t*(boss?2.84:4.32)),beat=S(t*(boss?4.142:7.09))
+ const pose={chest:[.117+b*.044,.148+.086*b,0,.037*b,.043*beat-.034,.042*b],head:[-.048+b*.026,-.133,.027*beat],rotor:[0,0,0],bud:[.123*beat,0,.123*b]}
+ for(const s of [-1,1]){
+   pose['silk'+s]=[.10+.121*S(t*4.36+s*1.4),.13*s,.089*S(t*4.02+s)]
+   pose['arm'+s]=boss?[-.396+b*.101+s*.163,-s*.368,.141*s]:[-.774-.07*beat+.139*s,-s*.487+.042*b,.043*s]
+   pose['elbow'+s]=boss?[-1.004+s*.278,-s*.106,0]:[-1.716+.115*beat-.29*s,-s*.106,.068*s]
+   pose['fist'+s]=[boss?-.14:.046,s*.053,.173*s]
+   pose['hip'+s]=[-.257+.315*s+.041*beat,.102*s,s*.096]
+   pose['knee'+s]=[.415-.113*s-.061*beat,0,0]
+   pose['foot'+s]=[-.162-.202*s+.017*beat,s*.129,-s*.088]
  }
  return pose
 }

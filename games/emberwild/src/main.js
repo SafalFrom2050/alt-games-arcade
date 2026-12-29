@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from '../../shared/gamepad.js'
 import {world} from './world.js'
 import {init,win,key} from './play.js'
 import {hearth} from './save.js'
@@ -21,6 +22,7 @@ function boot(){
   for(let b of document.querySelectorAll('.held'))b.classList.remove('held')
  }
  const panel=ui(d,{
+  controller:()=>pad.label,
   start(id,restart=false,skip=false){
    if(!open(id,d))return
    d.cleared=false
@@ -164,11 +166,33 @@ function boot(){
   if(mapping[c]&&!ev.repeat)actions[mapping[c]]=true
  })
  document.addEventListener('keyup',ev=>down.delete(ev.code))
+ let padX=0,padZ=0,strike=false
+ const pad=controller({
+  mode:()=>panel.mode+(panel.mode==='game'&&g.dance?'-duet':''),
+  active:()=>panel.mode==='game',pause,back:pause,
+  start:()=>panel.mode==='title'?panel.handle('begin',g):pause(),
+  bindings:[['Stick','Walk / ride'],['south rt','Hold to attack'],['east rb','Dash'],['west','Sing'],['north','Mount / dismount'],['lb','Trail map'],['lt','Journal'],['west south east','Duet notes 1 / 2 / 3']],
+  clear(){padX=padZ=0;strike=false},
+  play(p){
+   if(g.dance){
+    if(p.hit(padKey.west))actions.tone=0
+    if(p.hit(padKey.south))actions.tone=1
+    if(p.hit(padKey.east))actions.tone=2
+    return
+   }
+   if(p.hit(padKey.lb|padKey.lt))return panel.handle(p.hit(padKey.lb)?'map':'journal',g)
+   padX=p.x;padZ=p.y;strike=p.down(padKey.south|padKey.rt)
+   if(p.hit(padKey.south|padKey.rt))actions.attack=true
+   if(p.hit(padKey.east|padKey.rb))actions.dash=true
+   if(p.hit(padKey.west))actions.song=true
+   if(p.hit(padKey.north))actions.ride=true
+  }
+ })
  function tick(){
   const key=(a,b)=>Number(down.has('Key'+a)||down.has('Arrow'+b))
-  const x=aim.x+key('D','Right')-key('A','Left'),z=aim.z+key('S','Down')-key('W','Up')
+  const x=aim.x+padX+key('D','Right')-key('A','Left'),z=aim.z+padZ+key('S','Down')-key('W','Up')
   const yaw=g.bridge?.v.mode==='^'?.01:.119
-  const inputs={...actions,x:x*Math.cos(yaw)+z*Math.sin(yaw),z:z*Math.cos(yaw)-x*Math.sin(yaw),attack:actions.attack||down.has('KeyJ')||down.has('Space')||[...fingers.values()].includes('attack')}
+  const inputs={...actions,x:x*Math.cos(yaw)+z*Math.sin(yaw),z:z*Math.cos(yaw)-x*Math.sin(yaw),attack:actions.attack||strike||down.has('KeyJ')||down.has('Space')||[...fingers.values()].includes('attack')}
   actions={}
   let duet=g.dance
   step(g,inputs)
@@ -182,6 +206,7 @@ function boot(){
  }
  function frame(now){
   if(document.hidden||lost){requestAnimationFrame(frame);return}
+  pad.poll(now)
   const ms=seen?now-seen:16.66
   seen=now
   const dt=Math.min(.12,ms*.001)
@@ -204,7 +229,7 @@ function boot(){
   if(panel.mode==='game'||!lastFrame||now-lastFrame>=(active&&!d.quiet?32:91)){
    const space=page.open&&panel.mode!=='choice'&&(view==='hub'||view==='story')?Math.max(.2,1-(page.offsetHeight+16)/innerHeight):1
    let result=paint.render(g,time,dt,quality,view,space)
-   panel.update(g,result);lastFrame=now
+   panel.update(g,result,pad.label);lastFrame=now
   }
   requestAnimationFrame(frame)
  }

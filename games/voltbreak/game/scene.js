@@ -131,7 +131,14 @@ export function render(g,p,opts={}){
     g.put('magnet',[1,8,z+23])
     g.put('terrace',[0,0,z+49])
  }
- kite(g,p,t,{idle:title,turn:title?2.78:0})
+ kite(g,p,t,{idle:title,turn:title?2.78:0,still})
+ // The bee accompanies Kite in the depot. It never obscures an upcoming landing.
+ if(title){
+   const d=portrait?min(.544,aspect*1.1):.641
+   const bee=add(add([x,y+1.49+.093*sin(t*3.37),z],cam.r,d+.035*sin(t*1.85)),cam.f,-.027+.095*sin(t*1.63))
+   g.put('glassbee',bee,[.105,Math.atan2(-cam.f[0],-cam.f[2])+.254+.253*sin(t*2.12),.146*sin(t*3.13)],portrait?.876:1)
+   g.halo(add(bee,[0,-.144,0]),.097,aqua,.48)
+ }
  if(opts.after)opts.after(g,p)
  g.show()
  return cam

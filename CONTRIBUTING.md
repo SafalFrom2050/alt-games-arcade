@@ -12,7 +12,8 @@ Games run directly in a WebGL browser without a backend, accounts or API keys. C
 
 ## Find your way around
 
-- Each folder in [games](games/) has a quick guide and tests. The game modules are under `game/`, or `src/` for Abysslight and Emberwild.
+- Start with the [game rules](AGENTS.md), [design lessons](LEARNINGS.md) and [controller layouts](CONTROLLERS.md). The [shared module](games/shared/gamepad.js) powers menu navigation and gameplay in six titles. After changes, sync its standalone copy in Tiny World and run the tests.
+- Each title folder in [games](games/) has a quick guide and tests. The game modules are under `game/`, or `src/` for Abysslight and Emberwild.
 - [catalog.mjs](tools/catalog.mjs) sets the arcade order, labels and image descriptions. [gallery.html](tools/gallery.html) and [gallery.css](tools/gallery.css) define the launcher.
 - [bundle.mjs](tools/bundle.mjs) packages scripts, models, styles, audio and license notices. [build.mjs](tools/build.mjs) writes the static site. The `gh-pages` branch contains the published output.
 - For a single simulation suite, build first and run a command such as `node --test games/stormback/tests/motion.test.mjs`.

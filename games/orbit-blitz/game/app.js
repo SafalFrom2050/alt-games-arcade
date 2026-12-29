@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from '../../shared/gamepad.js'
 import {Scene} from './scene.js'
 import {lessons,lessonSpec,passed} from './school.js'
 import {career,level,fixture,chapters,clubs,settle,unlocked} from './cup.js'
@@ -24,6 +25,17 @@ export class League{
   this.storage=career();this.r=this.storage.r;this.storage.write()
   this.sound=new Sound(this.r.prefs)
   this.root=$('ui');this.input=new Controls(this,this.root)
+  this.pad=controller({
+    mode:()=>this.input.active()?'live':this.mode,root:()=>this.root,primary:'.hot:not(.setup)',
+    active:()=>playModes.includes(this.mode),pause:()=>this.pause(),back:()=>this.back(),
+    start:()=>this.mode==='home'?this.choose('instant'):this.back(),
+    bindings:[['Stick','Run'],['west rt','Hold shot / tackle'],['Right-stick','Aim / curl'],['south lb','Pass / switch, hold to chip'],['east rb','Dash']],
+    clear:()=>this.input.unplug(),
+    play:p=>{
+      if(this.input.active())this.input.controller(p)
+      else if(this.mode==='replay'&&p.hit(padKey.south|padKey.east))this.skip()
+    }
+  })
   this.media=matchMedia('(prefers-reduced-motion: reduce)')
   this.quick={venue:0,level:0,rival:0,rule:0,duration:0}
   this.trail=[];this.fx=[];this.history=[];this.focus=[];this.scale=1
@@ -405,6 +417,7 @@ export class League{
  frame(now){
   requestAnimationFrame(t=>this.frame(t))
   if(!this.active||document.hidden)return
+  this.pad.poll(now)
   const elapsed=this.stamp?now-this.stamp:0
   this.stamp=now
   const dt=clamp(elapsed/1000,0,.10)

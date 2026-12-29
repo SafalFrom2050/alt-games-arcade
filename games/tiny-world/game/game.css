@@ -37,7 +37,7 @@ button.circle{padding:0;width:46px;height:46px;font-size:17px}
 .utilities{position:absolute;right:var(--r);top:var(--t);display:flex;gap:8px}
 #loading{display:grid;place-items:center;background:#133d34;font-weight:900;letter-spacing:.055em}
 #start{background:linear-gradient(90deg,#1231269c,transparent 57%)}
-h1{position:absolute;left:calc(var(--l) + 3%);top:11%;margin:0;display:grid;justify-items:center;font:1000 min(10vw,16.4vh)/.87 "Arial Black","Segoe UI",system-ui,sans-serif;text-align:center;letter-spacing:-.05em;transform:rotate(-6deg);color:#fff7d3;filter:drop-shadow(0 .056em 0 #153529) drop-shadow(0 .076em .015em #122c1d60);-webkit-text-stroke:.075em #153529;paint-order:stroke fill}
+#start h1{position:absolute;left:calc(var(--l) + 3%);top:11%;margin:0;display:grid;justify-items:center;font:1000 min(10vw,16.4vh)/.87 "Arial Black","Segoe UI",system-ui,sans-serif;text-align:center;letter-spacing:-.05em;transform:rotate(-6deg);color:#fff7d3;filter:drop-shadow(0 .056em 0 #153529) drop-shadow(0 .076em .015em #122c1d60);-webkit-text-stroke:.075em #153529;paint-order:stroke fill}
 h1 .tiny,h1 .world{display:block;position:relative;text-shadow:0 .048em #e79e47;transform:scaleX(1.12);padding-right:.08em}
 h1 .world{color:#ffcf34;text-shadow:0 .047em #d87018;font-size:1.06em}
 h1 .tiny:after,h1 .tiny:before{content:"";position:absolute;background:linear-gradient(135deg,#dcf850,#65c31e);border:.048em solid #153529;border-radius:100% 0;top:-.025em;right:-.36em;width:.41em;height:.22em;transform:rotate(-12deg)}
@@ -70,6 +70,8 @@ h1 .tiny:before{right:.04em;top:-.157em;rotate:-66deg;width:.24em;height:.16em}
   .keys #pads [data-hold=leap]::after{content:"SPACE"}
   .keys #pads [data-hold=boost]::after{content:"SHIFT"}
 }
+#pads [data-button]:not([data-hold=boost]){position:relative}
+#pads [data-button]::after{content:attr(data-button);position:absolute;top:-8px;right:50%;transform:translateX(50%);min-width:20px;padding:2px 5px;background:#123330;border:1px solid #feecae;border-radius:12px;color:#fff4c1;font:900 12px/1.2 system-ui}
 #pads button.charging{opacity:.68}
 #drink{position:absolute;left:var(--l);bottom:calc(var(--b) + min(28vh,140px));color:#92f8ff}
 #use{position:absolute;bottom:calc(var(--b) + 7px);left:50%;transform:translateX(-50%);font-size:16px;padding:.74em 1.44em}
@@ -127,7 +129,7 @@ dialog.skyloop-results.skyloop-arcade:has(.receipt) .receipt{font-weight:700;lin
 }
 @media(max-aspect-ratio:6/5){
   #start{background:linear-gradient(#08342850,transparent 55%,#061e2370)}
-  h1{left:50%;top:13%;transform:translateX(-50%) rotate(-6deg);font-size:min(21vw,11vh)}
+  #start h1{left:50%;top:13%;transform:translateX(-50%) rotate(-6deg);font-size:min(21vw,11vh)}
   #entry{left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 2.2%);width:min(71%,35vh);gap:14px}
   #entry button{font-size:18px;min-height:clamp(46px,6.7vh,60px)}
   #entry button#event{font-size:15px;min-height:44px}
@@ -153,7 +155,7 @@ dialog.skyloop-results.skyloop-arcade:has(.receipt) .receipt{font-weight:700;lin
 }
 @media(max-height:360px){
   #entry{gap:9px;bottom:var(--b)}
-  h1{top:6%;font-size:15vh}
+  #start h1{top:6%;font-size:15vh}
   #pads{--size:65px}
 }
 @media(max-width:360px){

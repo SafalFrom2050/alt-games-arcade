@@ -3,9 +3,9 @@ export function controls({active,pause,retry,menu,unlock,left,onKeyboard}){
  const $=s=>document.querySelector(s)
  const keys=new Set(),points=new Map()
  const stick=$('#stick'),pad=stick.firstElementChild,hook=$('#hook'),wing=$('#wing')
- let jump=false,trick=false,mouse=0,gamepadTrick=false
+ let jump=false,trick=false,mouse=0
  function clear(){
-    points.clear();keys.clear();jump=trick=gamepadTrick=false;mouse=0
+    points.clear();keys.clear();jump=trick=false;mouse=0
     pad.style.transform='';wing.classList.remove('held');hook.classList.remove('held')
  }
  const mapped=['KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyW','KeyS','Space','KeyJ','KeyK','KeyE','KeyQ','KeyX','ShiftLeft','ShiftRight']

@@ -23,8 +23,8 @@ function transform(r,model,names,m){
    r.mat[i]=r.joints[name]=mul(m,r.joints[name])
  }
 }
-// Two-link hydraulic solve. Translate the telescoping elbow cuff on the last
-// few centimetres of travel, keeping the palm on the moving seal at contact.
+// Solve the elbow bend, with slight extension through the wraps to keep
+// the palm on the moving seal at contact.
 export function reach(r,model,s,want,t=1,tip=[0,-.292,.152]){
  if(!t)return
  const a='arm'+s,b='elbow'+s,c='fist'+s
@@ -51,36 +51,37 @@ export function actors(bank,g,t,show=false){
  const boss=g.spec.rival,name=rivals[boss][0],mh=bank.Keeper,mb=bank[name]||bank.Stag
  const v=scaleFor[boss],status=g.status,wind=status==='wind',wait=status==='rest'
  const old=g.impact,ageAt=old?g.time-old.at:8
- const release=ageAt<.282?1-ease(ageAt/.282):0
+ const release=ageAt<.233?1-ease(ageAt/.233):0
  const token=release?old.token:g.token,intent=release?old.intent:g.intent
  const hero=idle(t,false),foe=idle(t,true),s=(release?old.dir:g.dir)||1
  const phase=g.phase
- const attack=release?release*(old.cut?ease((.303-old.left)/.303):1):wind?ease((.303-g.left)/.303):0
- const coil=release?(old.cut?ease(old.clock/.52)*release*(1-attack):0):wind?ease(Math.min(g.clock,ageAt-.282)/.52)*(1-attack):0
- const jump=wind&&!release&&intent==='dodge'?S(PI*clamp(g.clock/g.dur))*ease((ageAt-.282)/.216):0
+ const attack=release?release*(old.cut?ease((.227-old.left)/.227):1):wind?ease((.227-g.left)/.227):0
+ const gather=wind?ease(g.clock/g.dur):0
+ const coil=release?(old.cut?ease(old.clock/.402)*release*(1-attack):0):wind?ease(Math.min(g.clock,ageAt-.233)/.402)*(.706+.294*gather)*(1-attack):0
+ const jump=wind&&!release&&intent==='dodge'?S(PI*clamp(g.clock/g.dur))*ease((ageAt-.233)/.216):0
  const recoilSide=old?.dir||1
  const fake=token==='F'&&!release&&wind?ease(1-Math.abs(g.clock/g.dur-.485)/.155):0
  const overhead=(token==='G'||token==='D')?coil:0
  const sweep=intent==='dodge'?coil:0
- const beat=S(t*(boss===4?1.41:boss===7?3.43:2.11))
+ const beat=S(t*(boss===4?2.05:boss===7?4.02:3.41))
  const down=status==='won'?ease(g.clock/1.14):status==='shift'?S(PI*clamp(g.clock/g.dur))*.423:0
  const fall=status==='lost'?ease(g.clock/1.1):0
- const hurt=g.hit>0?S(PI*clamp(1-g.hit/.28)):0
- const recoil=old?.clean?S(PI*clamp(ageAt/(old.token==='J'?.61:.86))):0
+ const hurt=g.hit>0?S(PI*clamp(1-g.hit/(g.hitLength||.28))):0
+ const recoil=old?.clean?S(PI*clamp(ageAt/(old.token==='J'?.48:.643))):0
  const stag=boss===0
  const horn=stag&&token==='a'
  const body=foe.chest
  const drive=(intent==='dodge'?.964:.446)*attack
  const knocked=Math.max(recoil,hurt*.57)
- const pedal=old?S(PI*clamp(ageAt/.68)):0
+ const pedal=old?S(PI*clamp(ageAt/.51)):0
  body[0]=.126+([.015,-.06,.103,-.14,-.09,.14,.008,.183,-.15,.02][boss])+.167*fake-.105*overhead+.024*S(t*2.3)+.31*attack-.235*coil-.32*knocked+down*.94
- body[1]=.154+s*(.463*coil-.41*attack-.331*fake+.207*sweep)+.155*knocked*recoilSide+.076*S(t*1.56)
+ body[1]=.154+s*(.463*coil-.41*attack-.331*fake+.207*sweep)+.155*knocked*recoilSide+.093*S(t*2.5)
  if(intent==='strike')body[1]=mix(body[1],.54,coil)
  if(boss===2)body[0]+=.303*sweep
  if(boss===3){body[0]-=.101*coil;body[1]=mix(body[1],.36,coil*.65)}
  if(boss===4)body[0]+=.174*coil
  body[2]=s*(.11*coil-.136*attack)-.255*knocked*recoilSide+down*.33
- body[4]+=.13*coil-.12*attack-.11*fake+([0,.15,-.122,.245,.184,-.14,.11,-.1,.164,.012][boss])+.068*beat
+ body[4]+=.13*coil-.12*attack-.11*fake+([0,.15,-.122,.245,.184,-.14,.11,-.1,.164,.012][boss])+.082*beat+.073*gather*coil
  if(boss===6){body[2]+=.11*beat;body[3]=beat*.147}
  foe.head=[-.05+.41*(horn?attack:0)-.19*coil+.28*down,-body[1]*.69,-s*.106*hurt]
  foe.rotor[2]*=1+phase*.3
@@ -91,15 +92,18 @@ export function actors(bank,g,t,show=false){
  const prep=isPunch?S(PI*clamp(age/g.lead)):0
  const ageGuard=g.time-(g.catchAt??-3)
  const parry=Math.max(ease(ageGuard/Math.max(.017,Math.min(.098,g.untilImpact||.098)*.76))*(1-ease((ageGuard-.394)/.18)),g.flash>0&&ageGuard<.57?release:0)*(1-jab)
- const slip=S(PI*clamp((g.time-(g.dashAt??-2))/.63))*(1-jab)
+ const slip=S(PI*clamp((g.time-(g.dashAt??-2))/.527))*(1-jab)
  const roll=slip*(g.evadeDir||1),arm=g.arm||1
  const head=hero.head,chest=hero.chest
  chest[0]+=.265*jab-.21*g.hurt/.39+.54*fall+.23*slip
- chest[1]=-.07+.04*S(t*1.8)+arm*(prep*.34-jab*.542)-roll*.46
- chest[2]=-.13*arm*jab+.31*roll+fall*.27
+ chest[1]=-.209+.122*S(t*3.56)+arm*(prep*.27-jab*.594)-roll*.507
+ chest[2]=-.168*arm*jab+.341*roll+fall*.27+.057*S(t*4.093)
  chest[4]+=.186*jab-.21*slip+.1*parry
  head[1]=-chest[1]*.61;head[0]=-.16+.23*parry
- hero.rotor[2]=t*1.52+jab*1.89+g.bloom*5
+ hero.bud[6]=1+g.pollen*.0018+g.bloom*.269
+ hero.bud[3]=hero.bud[4]=hero.bud[5]=0
+ hero.bud[0]+=.38*prep-.643*jab-.276*parry
+ hero.bud[2]+=.48*roll-.21*arm*jab
  const hitSide=-arm
  const hb=show?0:(.952+Math.max(0,v-1.28)*2)*jab
  let hz=1.856-hb-jab*(knocked*.94+.25)+.12*prep+.18*slip+fall*.36
@@ -111,13 +115,28 @@ export function actors(bank,g,t,show=false){
  for(const i of [-1,1]){
    const active=i===s,side=i===arm
    const h=hero['arm'+i],e=hero['elbow'+i]
-   const away=i===-1&&g.guardDir===-1
-   h[0]-=parry*(away?-.33:.614)+.27*jab-.172*prep
-   h[2]+=.28*i*parry+.19*i*roll
-   e[0]-=parry*(away?-.23:.83)
-   if(i===-1)e[0]+=.32*(1-parry)*(1-jab)
-   if(side){h[0]+=.53*prep-.266*jab;e[0]-=.48*prep}
+   const ready=1-Math.max(jab,parry,fall)
+   h[0]=mix(-.32-.31*parry-.247*jab+.147*prep,h[0],ready)
+   h[1]*=ready+.143*parry
+   h[2]+=.139*i*parry+.163*roll
+   e[0]=mix(-.866-.723*parry,e[0],ready)
+   if(side){h[0]+=.32*prep-.166*jab;e[0]-=.232*prep}
+   hero['fist'+i][2]+=i*(side?.935*jab:.133*prep)
+   hero['silk'+i][0]+=.48*jab-.38*prep+.26*slip
+   hero['silk'+i][2]+=.435*roll-.19*arm*jab
    const f=foe['arm'+i],p=foe['elbow'+i]
+   const lifted=1-Math.max(coil,attack,knocked,down)
+   // Each school holds its weight and its lead hand differently.
+   const shoulder=[-.42,-.61,.034,-.67,-.56,-.291,-.415,-.336,-.186,-.679][boss]
+   const guard=[-.933,-.747,-.941,-.771,-.413,-1.08,-1.3,-1.031,-.852,-1.53][boss]
+   const reachOut=i<0&&[0,1,3,4,6].includes(boss)
+   f[0]=mix(-.16,shoulder+.125*beat+.228*i-(reachOut?.365:0),lifted)
+   f[1]*=lifted
+   f[2]+=i*lifted*([0,.142,.107,.319,.276,.119,.031,.132,.085,-.071][boss]+.066*beat)
+   p[0]=mix(-.51,guard-.22*i+(reachOut?.287:0)-.117*beat,lifted)
+   foe['fist'+i]=[reachOut?-lifted*.69:-.137,reachOut?.423*lifted:.091*i,.513*attack*i]
+   foe['silk'+i][0]+=(.329*attack+.196*jump-.33*knocked-.374*down)
+   foe['silk'+i][2]+=s*(.243*coil-.361*attack)+.168*knocked
    f[0]-=overhead*(token==='G'?1.957:active?1.52:.08)+(active?fake*.768:0)
    f[2]+=i*(.58*sweep+.14*beat*(boss===1||boss===3?1:.26))
    if(boss===2){p[0]+=.54*sweep;f[2]+=i*.517*sweep}
@@ -142,7 +161,8 @@ export function actors(bank,g,t,show=false){
    const broken=g.weak[i===1?1:0]>=3
    foe['seal'+i]=[0,0,broken?0:t*.87,0,0,0,broken?.36+(g.breakSide===i?.64*ease((g.broken-.41)/.19):0):1]
    // Split steps, toe lift and weight shift
-   const step=.15*jab+.27*slip+.045*S(t*.98)
+   const step=.312*jab+.335*slip+.057*S(t*4.126)
+   hero['hip'+i][2]+=.117*i*slip+.142*i*jab
    hero['hip'+i][0]+=(i===arm?-1:1)*step
    hero['knee'+i][0]+=step*.43+fall*.93
    hero['foot'+i][0]-=step*.43
@@ -194,7 +214,7 @@ export function camera(g,t,aspect,mode,reduce,orbit=0,pan=0){
  let y=mix(5.26,4.99,wide)+(mode==='duel'?.454:0),ty=mix(3.43,3.613,wide)
  let fov=mix(1.228,1.001,wide)*Math.max(1,Math.min(1.22,.473/aspect))
  let tx=.104+g.slide*.12
- if(title){a=.645+.14*S(t*.28);y=2.56;ty=3.77;d*=.986}
+ if(title){a=.839+.165*S(t*.365);y=2.953;ty=3.681;d*=1.018}
  if(forge){a=.7;d=aspect>1?7.62:9.8;y=2.87;ty=1.97;tx=0;fov=aspect>1?.874:1.03}
  const pos=[S(a)*d,y+kick*S(t*131),C(a)*d]
  const cam=view(pos,[tx+kick*C(t*137),ty+kick*S(t*175),0],fov,aspect)

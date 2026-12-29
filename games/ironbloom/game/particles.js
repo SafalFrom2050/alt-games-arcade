@@ -84,6 +84,29 @@ export class Particles{
       for(let j=0;j<5;j++)this.puff(q.p,.046*k,s*k*(.78+.52*S(j*12)),j*1.672,1,0xffecd2,1-h*1.63)
      }
    }
+   // Trace only the accelerating part of a punch. Time comes from the duel,
+   // so a pause, a dropped frame or a replay never produces a long streak.
+   if(!this.trail||!a||reduce||g!==this.duel||t<this.sample||t-this.sample>.08)this.trail=[]
+   this.duel=g
+   if(a&&!reduce){
+     const hand=g.arm||1
+     const pull=a.jab>.024&&g.age<g.lead+.052
+     if(pull&&t!==this.sample){
+       const p=point(a.H.joints['fist'+hand],0,-.237,.197)
+       this.trail.push({p,t,hand})
+     }
+     this.trail=this.trail.filter(q=>q.t>=t-.107)
+     for(let j=1;j<this.trail.length;j++){
+       const prev=this.trail[j-1],next=this.trail[j]
+       if(prev.hand!==next.hand)continue
+       const r=1-(t-next.t)/.107
+       for(const u of [.33,.67,1]){
+         const p=prev.p.map((v,k)=>mix(v,next.p[k],u))
+         this.puff(p,.116+.135*r,.116+.135*r,0,0,g.action==='bloom'?0xffad55:0x55ebdf,.41*r)
+       }
+     }
+   }
+   this.sample=t
    if(a){
      const boom=point(a.H.joints.rotor,0,0,-.19)
      for(const [root,d] of [[a.H,.312],[a.B,.391]]){

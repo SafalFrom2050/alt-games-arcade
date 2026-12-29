@@ -23,10 +23,11 @@ export class Scene{
   const actions={
    1:[turn*.23,.105+power*.22-kick*.24-dive*.66+lean,turn*.28-.054*b*power],
    2:[look,-.075-power*.2+.029*sin(t*4)-lean*.7+kick*.25,.056*sin(t*3)-turn*.2],
-   13:[.05*sin(5*t),-.12*power+.088*sin(6*t+stride),.069*sin(4*t)],
-   14:[0,0,0,1,1-.91*bat,1],
-   15:[.46*sin(stride+t*4),-.3*power+.17*sin(t*5),.22*sin(t*4)],
-   16:[0,0,0,1,.22+smile*.92+.12*sin(t*3),1]
+   13:[.05*sin(5*t),-.183*power+.084*sin(6*t+stride)-.17*kick,.082*sin(4*t)+.083*turn],
+   14:[0,0,0,1,1-.715*bat,1,0,0,bat>.58?-.156:.017*bat],
+   17:[0,0,0,1,1,1,0,0,bat>.58?0:-.136],
+   15:[.54*sin(stride+t*4)+turn*.25,.38*power+.19*sin(t*5),.238*sin(t*4)],
+   16:[0,0,0,1,.867+smile*.171+.024*sin(t*4),1,0,0,.009*(1-smile)]
   }
   for(let j=0;j<2;j++){
    const side=j?1:-1,v=side*b*power,u=max(0,side*l)*power

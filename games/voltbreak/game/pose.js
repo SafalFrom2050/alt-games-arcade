@@ -1,5 +1,5 @@
 import {hero,PI,sin,cos,abs,mix,V,clamp,link,point,sub,unit,cross,add,mul,tf,tint} from './engine.js'
-const aqua=tint(0x38fff9),lime=tint(0xe3ff37),hot=tint(0xff5735),ink=tint(0x100e35)
+const sunStrand=tint(0xffc32f),aqua=tint(0x38fff9),lime=tint(0xe3ff37),hot=tint(0xff5735),ink=tint(0x100e35)
 export function sample(a,t){
   let i=(t%1+1)%1*12,j=i|0
   return V(a[j],a[j+1],i-j)
@@ -34,7 +34,11 @@ export function kite(g,p,time,opt={}){
  }
  const body=pose('coat','',[.074,-.18,.018],[.35-arc*.23,rope?.19:steer*.36,lean*.6],[1.05+clamp(-vy*.035,-.14,.25),0,lean],[.33,wall*.31,wall*.18],[1.19,.4,-.14])
  r('coat',body)
- r('dome',[-body[0]*.79+.06,idle?.31+.17*sin(time):-.69*body[1]+steer*.26,-body[2]*.7])
+ r('dome',[-body[0]*.79+(idle?.21+.036*sin(time*1.87):.06),idle?.202+.265*sin(time*1.23):-.69*body[1]+steer*.26,-body[2]*.7-.102*steer+.033*sin(time*2.45)])
+ if(idle&&!ghost){
+   const blink=still?0:clamp(1-abs((time+1.26)%3.13-.689)*13)
+   g.draw('signals',link(m.dome,tf([0,.035,0],[0,0,.084*sin(time*2)],[1,1-.895*blink,1])))
+ }
  for(let i of [-1,1]){
    const s=i<0?'L':'R',grab=(!!rope||reach>0)&&i===1
    r('thigh'+s,pose('thigh',s,[i*.19-.11,0,i*.2],[i>0?.32+.27*sin(time*4):-.95-arc*.28,0,i*.21],[.84+i*.15,0,.18*i],[.12+i*wall*.56,0,.15*i],[-1.02+i*.33,0,i*.25]))
@@ -90,7 +94,7 @@ export function kite(g,p,time,opt={}){
       const q=add(prev,[(idle?-.051:s*.021-vx*.003)+.022*sin(time*8-j*.82),.011+.022*sin(j*.9-time*9+s)-.01*vy*f,(idle?1:-1)*(s===1?.069:.097)])
       const width=(1-f*.69)*.055
       const l=[width,.008,0]
-      g.patch(add(prev,l),sub(prev,l),sub(q,l),add(q,l),s<0?hot:lime,.99)
+      g.patch(add(prev,l),sub(prev,l),sub(q,l),add(q,l),s<0?sunStrand:lime,.99)
       prev=q
     }
   }

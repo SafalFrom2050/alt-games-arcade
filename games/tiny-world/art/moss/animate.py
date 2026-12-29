@@ -14,23 +14,25 @@ def expression_controls(actor):
         actor.id_properties_ui(channel).update(min=0.,max=1.,soft_min=0.,soft_max=1.)
     for o in objects:
         mat=o.data.materials[0].name
-        if mat not in ('Eye','Smile'):
+        eye=mat in ('Eye','Pupil','Iris','Twinkle')
+        if not eye and mat not in ('Smile','Tongue'):
             continue
         o.shape_key_add(name='Basis')
         for name in CONTROLS:
-            if name=='Blink' and mat=='Smile':
+            if name=='Blink' and not eye:
                 continue
             key=o.shape_key_add(name=name,from_mix=False)
             for i,v in enumerate(o.data.vertices):
                 x,y,z=world(v.co)
-                if mat=='Eye':
-                    q=max(-1,min(1,(abs(x)-.127)/.045))
+                if eye:
+                    q=max(-1,min(1,(abs(x)-.127)/.059))
                     dy={'Blink':1.373-y, 'Joy':.012-.031*q*q,
                         'Focus':.023*q-.012, 'Worry':-.017*q-.006}[name]
                     dx=0
                     dz=.2*dy-(.004 if name=='Blink' else 0)
+                    if mat!='Eye' and name=='Blink':dz+=.061
                 else:
-                    u=max(-1,min(1,x/.043))
+                    u=max(-1,min(1,x/.058))
                     dx=x*{'Joy':.31, 'Focus':-.18, 'Worry':-.08}[name]
                     dy={'Joy':.005+.009*u*u, 'Focus':.01-.021*u*u,
                         'Worry':.017-.04*u*u}[name]

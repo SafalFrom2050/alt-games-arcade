@@ -42,7 +42,7 @@ layout(location=0) in vec3 pos;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec3 color;
 layout(location=3) in vec2 binding;
-uniform mat4 vp,skin[17];
+uniform mat4 vp,skin[18];
 uniform vec3 eye,kit[4],fog;
 uniform float echo;
 out vec3 tint;
@@ -54,7 +54,7 @@ void main(){
  vec3 L=normalize(vec3(-.54,.82,.38));
  vec3 H=normalize(V+L);
  int kind=int(binding.x);
- vec3 albedo=kind>=3?kit[clamp(kind-3,0,3)]:color;
+ vec3 albedo=kind>=3&&kind<=6?kit[clamp(kind-3,0,3)]:color;
  float sun=smoothstep(-.34,.91,dot(L,N));
  float edge=pow(1.-clamp(dot(V,N),0.,1.),3.);
  float spec=pow(max(0.,dot(N,H)),kind==2?39.:24.);
@@ -63,7 +63,12 @@ void main(){
  c+=vec3(.04,.08,.15)*max(0.,-N.y)+vec3(.42,.94,1.)*edge*.34;
  c+=spec*(kind==2?.62:.13)+vec3(1.,.65,.28)*back*.52;
  if(kind==1||kind==6)c=albedo;
- if(echo>.5&&kind<=2)c=mix(c,vec3(dot(c,vec3(.42,.46,.12)))*vec3(.92,.65,1.29)+vec3(.13,.012,.16)+edge*.39,.88);
+ // Match the two-piece muzzle across its curved seam in every team palette.
+ if(kind==7){
+   float ramp=smoothstep(.012,.383,pos.y/1024.);
+   c=albedo*mix(vec3(.67,.58,.69),vec3(1.02,.995,1.01),ramp);
+ }
+ if(echo>.5&&(kind<=2||kind==7))c=mix(c,vec3(dot(c,vec3(.42,.46,.12)))*vec3(.92,.65,1.29)+vec3(.13,.012,.16)+edge*.39,.88);
  gl_Position=vp*vec4(P,1);
  tint=mix(c,fog,smoothstep(22.,65.,gl_Position.w)*.79);
 }`
@@ -100,7 +105,7 @@ export class GPU{
   this.g=g
   this.shader=program(g,meshVS,meshFS)
   this.flat=program(g,batchVS,batchFS)
-  this.meshes={};this.bones=new Float32Array(16*17)
+  this.meshes={};this.bones=new Float32Array(16*18)
   const {buf,start,meta}=assets
   const attribute=(i,count,type,normalized,stride,offset)=>{
    g.vertexAttribPointer(i,count,type,normalized,stride,offset);g.enableVertexAttribArray(i)

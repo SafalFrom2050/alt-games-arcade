@@ -15,7 +15,7 @@ export function plan(level,frame=0,graft=0,mode='story',assist=false,checkpoint=
   heat:0,hot:0,pollen:graft===4?50:0,block:0,dodge:0,cd:0,dir:1,arm:1,action:'',swing:0,
   queue:null,streak:0,combo:0,perfect:0,evades:0,damage:0,parts:0,blooms:0,blows:0,
   phrase:0,mark:0,seq:'',token:'',turn:0,last:0,same:0,counter:0,bonus:0,
-  status:'ready',dur:1.26,left:1.26,events:[],text:'',textFor:0,orbit:0,slide:0,
+  status:'ready',dur:.68,left:.68,events:[],text:'',textFor:0,orbit:0,slide:0,
   target:0,guarded:false,lesson:'',tip:level===0&&mode==='story'&&!checkpoint?1:0,
   weak:[0,0],see:0,phaseTime:0,seed:level*79+17,lastMove:'',missed:'',aura:0,hold:0,
   best:0,bloom:0,banked:0,links:0,parries:0,vents:0,crack:0,open:false
@@ -74,7 +74,10 @@ function attack(g){
  g.guarded=false;g.open=false;g.crack=0
  const base={D:1.84,F:1.89,C:1.44,L:1.37,R:1.37,l:1.58,r:1.58,s:1.6,V:1.48,G:1.43,T:1.41,J:1.25}[k]||1.26
  const speed=clamp(1.08-.025*g.spec.zone-.044*g.phase-(g.hard?.109:0)+(g.assist?.18:0)+(g.level<2?.15:0),.72,1.38)
- state(g,'wind',Math.max(.66,base*speed*(g.lock?1.09:g.mark>1?.86:1)))
+ // Accelerate the wind-up and the return. Preserve every gold defensive window.
+ const tempo=g.assist?1:g.level<2?.797:.81
+ const floor=g.intent==='strike'?.776:k==='F'?.994:.634
+ state(g,'wind',Math.max(floor,base*speed*tempo*(g.lock?1.09:g.mark>1?.86:1)))
  event(g,'tell',g.dir)
 }
 export function windowFor(g){
@@ -113,8 +116,8 @@ function open(g,clean,interrupt=false){
  if(g.turn%4===0&&g.level>0)g.target=0
  if(g.graft===6&&g.action==='dodge'&&clean)g.bonus=1
  else g.bonus=0
- const extra=g.streak>=2?.38:0
- const recovery=(clean?1.51+extra:.85)+(g.level<3?.4:0)+(g.assist?.25:0)-(g.hard?.15:0)
+ const extra=g.streak>=2?.302:0
+ const recovery=(clean?1.139+extra:.63)+(g.level<3?.259:0)+(g.assist?.528:0)-(g.hard?.083:0)
  state(g,'rest',recovery+(interrupt?.15:0))
  g.struck=0
 }
@@ -164,7 +167,7 @@ function impact(g){
  }
  g.block=0;g.dodge=0
  if(g.echo===2){
-   g.echo=1;g.crack=0;g.firstEcho=clean;g.dir=-g.dir;state(g,'wind',g.assist?.91:.73);event(g,'tell',g.dir);return
+   g.echo=1;g.crack=0;g.firstEcho=clean;g.dir=-g.dir;state(g,'wind',g.assist?.91:.65);event(g,'tell',g.dir);return
  }
  if(k==='J'&&clean){
    if(g.firstEcho){award(g,12);say(g,'Twin catch  +12');g.twin=(g.twin||0)+1}
@@ -182,14 +185,14 @@ function reduce(g,v){
    const pattern=sealPattern(g.spec,g.phase,g.evadeDir)
    g.lock={title,pattern,pos:0}
    g.queue=null;g.heat=0;g.hot=0;g.cd=0;g.counter=0;g.block=0;g.dodge=0
-   event(g,'lock');state(g,'link',1.55)
+   event(g,'lock');state(g,'link',g.assist?1.55:.801)
  }else finishPhase(g)
 }
 function finishPhase(g){
  if(g.phase+1===g.phases){
   state(g,'won',1.95);event(g,'won');g.slow=.52
  }else{
-  state(g,'shift',2.08);g.slow=.29;event(g,'phase')
+  state(g,'shift',1.15);g.slow=.206;event(g,'phase')
  }
 }
 function connect(g,dir,heavy=false){
@@ -200,6 +203,8 @@ function connect(g,dir,heavy=false){
  if(!clean&&!interrupt&&!heavy){
    if(g.status==='rest'&&stage(g)===6&&dir!==g.target){harm(g,5,'Thorns · follow light');return}
    event(g,'clank',dir);say(g,g.status==='rest'&&g.armor&&!g.open?'Shell closed':'Deflected',.47)
+   // A blocked swing bounces back. Commit to the read before buffering a guard.
+   g.cd=Math.max(g.cd,g.assist?.24:.371);g.queue=null
    freeze(g,.026,.07);return
  }
  if(heavy&&g.status==='wind')return
@@ -230,11 +235,11 @@ function connect(g,dir,heavy=false){
  }else{
    award(g,counter?9:5);event(g,'hit',dir,counter?1.3:1)
  }
- g.hit=heavy?.51:.28
+ g.hit=g.hitLength=heavy?.51:.28
  say(g,(heavy?'Full bloom':vent?'Heat vented':bust?'Seal broken':interrupt?'Interrupted':counter?'Counter':'Strike')+'   '+Math.round(v))
- freeze(g,heavy?.141:counter?.078:.05,heavy?1:counter?.53:.29)
+ freeze(g,heavy?.128:counter?.066:.042,heavy?1:counter?.53:.29)
  g.counter=0
- if(!g.smash&&bust){g.smash=.001;g.slow=.46;event(g,'pier',dir)}
+ if(!g.smash&&bust){g.smash=.001;g.slow=.3;event(g,'pier',dir)}
  if(g.lock){
   say(g,'Fuse cut');nextAction(g,true,true);return
  }
@@ -265,21 +270,21 @@ export function input(g,key,queued=false){
  g.queue=null;g.lastMove=key;g.block=0;g.dodge=0;g.hold=0
  if(guard){
   g.catchAt=g.time;g.guardDir=g.dir;g.untilImpact=g.left
-  g.action='guard';g.cd=.452;g.block=windowFor(g)+DT+.0001;g.hold=.585+DT;event(g,'guard')
+  g.action='guard';g.cd=.46;g.block=windowFor(g)+DT+.0001;g.hold=.585+DT;event(g,'guard')
  }else if(dodge){
   g.dashAt=g.time;g.action='dodge';g.evadeDir=key==='west'?-1:1;g.dodge=.405+(g.frame===2?.08:0)+(g.assist?.148:0)+(g.level<4?.065:0)-(g.hard?.032:0)+DT+.0001
-  g.cd=g.frame===3?.706:.56;g.slide=g.evadeDir;g.orbit+=g.evadeDir*.404
+  g.cd=g.frame===3?.683:.547;g.slide=g.evadeDir;g.orbit+=g.evadeDir*.404
   g.heat=clamp(g.heat+(stage(g)===4?17:5),0,100);event(g,'dodge',g.evadeDir)
  }else{
   const dir=bloom?0:keys.indexOf(key)-1
   g.action=bloom?'bloom':'punch';g.arm=dir===0?-g.arm:-dir
-  g.aim=dir;g.cd=bloom?.96:g.frame===1?.69:g.frame===2?.415:.534
-  g.swing=bloom?.32:g.frame===1?.243:g.frame===2?.124:.164
+  g.aim=dir;g.cd=bloom?.763:g.frame===1?.524:g.frame===2?.321:.394
+  g.swing=bloom?.254:g.frame===1?.173:g.frame===2?.095:.121
   g.lead=g.swing;g.busy=g.cd
   if(bloom){g.pollen=0;g.left=Math.max(g.left,.49);event(g,'charge')}
   else{
    g.heat=clamp(g.heat+(g.frame===1?41:34)+(stage(g)===2&&g.last===dir?37:0),0,100)
-   if(g.heat>=100){g.hot=1.27;g.vents++;event(g,'hot')}
+   if(g.heat>=100){g.hot=.958;g.vents++;event(g,'hot')}
    event(g,'swing',dir)
   }
  }
@@ -295,7 +300,7 @@ export function tick(g,dt=DT){
  for(const k of ['shake','hit','hurt','stun','flash','block','hold','dodge','cd','textFor','broken','hot','bloom'])g[k]=Math.max(0,g[k]-dt*(k==='shake'?1.86:1))
  if(g.smash)g.smash=clamp(g.smash+dt*1.84)
  g.slide*=Math.exp(-dt*3.4)
- g.heat=Math.max(0,g.heat-(g.hot?68:18)*(g.graft===3?1.45:1)*dt)
+ g.heat=Math.max(0,g.heat-(g.hot?93:24)*(g.graft===3?1.45:1)*dt)
  if(g.queue){const q=g.queue;q.ttl-=dt;if(q.ttl<=0)g.queue=null;else input(g,q.key,true)}
  if(g.swing>0){
    g.swing-=dt
@@ -313,6 +318,6 @@ export function tick(g,dt=DT){
    case 'wind':impact(g);break
    case 'shift':
     g.phase++;launch(g);g.hull=Math.min(g.maxHull,g.hull+14)
-    event(g,'checkpoint');state(g,'ready',1.18);break
+    event(g,'checkpoint');state(g,'ready',g.assist?1.18:.52);break
  }
 }

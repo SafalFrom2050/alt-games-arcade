@@ -65,7 +65,15 @@ void main(){
       p.xy=rot(a)*p.xy;n.xy=rot(a)*n.xy;
     }
     if(b==3.)p.y-=.42*k*smoothstep(.2,3.,p.z);
-    if(b==5.){p.y+=.36*sin(ph*1.55+p.x);p.x+=.19*cos(ph*1.2);}
+    if(b==5.){
+      float flex=kind==2?smoothstep(1.9,3.4,length(P.xy)):1.;
+      p.y+=.31*flex*sin(ph*1.55+p.x);p.x+=.181*flex*cos(ph*1.2);
+    }
+    if(kind==2&&b==6.){
+      float blink=1.-smoothstep(.012,.145,abs(mod(t+.65,4.81)-2.42));
+      p.y+=(.41-P.y)*blink;
+      p.x-=sign(P.x)*.21*blink;
+    }
  }else if(kind==10){
     float wave=p.y*.61+t*1.92,f=smoothstep(.21,12.,-p.y);
     p.xz*=1.+.112*sin(wave);
@@ -143,6 +151,7 @@ void main(){
     float veins=texture(field,vec2(wpos.x+wpos.z*.93,wpos.y*4.+w2.z)*.028).x;
     c*=.8+.31*veins+.09*w2.b;
  }
+ if(mat.y==2.&&mat.x==5.){c=color*1.09+.043*spec;em=1.;}
  float m=dist/fog.x;
  float trans=exp(-m*(.78+m*.59));
  float sonar=1.-smoothstep(.0,2.3,abs(length(wpos-origin)-lens.w));

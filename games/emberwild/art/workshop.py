@@ -60,7 +60,7 @@ def flush():
     tree=BVHTree.FromPolygons([v.co for v in mesh.vertices],[t.vertices[:] for t in mesh.loop_triangles],all_triangles=True)
     ray=[V((cos(i*2.4)*sqrt(1-h*h),sin(i*2.4)*sqrt(1-h*h),h)) for i in range(12) for h in [i/6-.92]]
     palette={}
-    if name in ('muzzle','sedge','tail','crown','frond-1','frond1','face','rose'):
+    if name in ('muzzle','sedge','frond1','frond-1','tail','face','windcap','crown','rose'):
         for p in mesh.polygons:
             c=mesh.materials[p.material_index].name
             if p.use_smooth and len(c)==6:
@@ -68,7 +68,8 @@ def flush():
     offset=len(blob);idx={};indices=[]
     for t in mesh.loop_triangles:
         c=mesh.materials[t.material_index].name
-        flags={'m':1,'e':2,'w':3,'f':4}.get(c[-1],0)
+        subject=col.name.startswith(('Sedge','Nim','Warm hands'))
+        flags={'m':1,'e':2,'w':3,'f':4,'q':9}.get(c[6:] if subject else c[-1],8 if subject else 0)
         rgb=bytes.fromhex(c[:6])
         for i in t.vertices:
             v=mesh.vertices[i]
@@ -81,9 +82,9 @@ def flush():
                     occ=sum(1-d/.53 for a in ray if a.dot(v.normal)>.1 for d in [tree.ray_cast(pos,a,.53)[3]] if d!=None)
                     ao[i]=max(.53,1-occ*.092)
                 dye=rgb
-                if i in palette and len(c)==6:
+                if i in palette and len(c)==6 and not (name=='sedge' and c in ('13565a','5d3530')):
                     dye=[int(sum(x)/len(x)) for x in zip(*(bytes.fromhex(y) for y in sorted(palette[i])))]
-                blob.extend(struct.pack('<3h3b5B',*(int(x*1800) for x in web(v.co)),*(round(x*126) for x in web(n)),*dye,flags,int(255*ao[i])))
+                blob.extend(struct.pack('<3h3b5B',*(int(x*1800) for x in web(v.co)),*(round(x*126) for x in web(n)),*dye,flags,int(255*(1 if flags==9 else .52+.48*ao[i] if subject else ao[i]))))
             indices.append(idx[k])
     blob.extend(struct.pack('<%dH'%len(indices),*indices))
     meta[name]=[offset,len(idx),len(indices),list(pivot),motion]

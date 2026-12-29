@@ -24,7 +24,7 @@ const no=(x)=>String(x+1).padStart(2,'0')
 const action=(name,sign,label,key)=>`<button data-act="`+name+`" id="`+name+`" aria-label="`+label+`">`+icon(sign)+'<span>'+label+'</span><kbd>'+key+'</kbd></button>'
 export function ui(d,actions){
  const hud=$('#ui'),page=$('#page')
- let tab=0,mode='title',detail=-1,trail=[],hint='',painted=''
+ let promptSet='',tab=0,mode='title',detail=-1,trail=[],hint='',painted=''
  function choices(g){
   if(g.id===7&&!d.done[8]&&!d.done[13])return btn('go8','West · The ovens','primary','sun')+btn('go13','East · The drowned ward','','dew')
   const id=next(d)
@@ -62,14 +62,14 @@ export function ui(d,actions){
     `</div><div id="duet" hidden><div role="status" id="listen"></div><div id="phrase"></div><div class="keys">`+
     ['dew','leaf','sun'].map((n,i)=>btn('tone'+i,(i+1)+'','key '+n,n)).join('')+
     `</div></div>`
-   hint='';painted='';return
+   hint='';painted='';promptSet='';return
   }
   page.className=name
   let content='',back=btn('back','Back','back','back')
   const recall=btn('map','Trail map','','menu')+btn('journal','Journal','','book')
   if(name==='story'){
    content=heading('Chapter '+no(id)+'   /   '+a.who,a.name)+'<p>'+a.story+'</p>'+
-   (id===0?'<p class="tip">Drag to walk, or use WASD. Follow the trail of gold seeds.</p>':'')+
+   (id===0?'<p class="tip">'+(actions.controller?.()?'Use the left stick to walk.':'Drag to walk, or use WASD.')+' Follow the trail of gold seeds.</p>':'')+
    btn('enter',d.safe[id]?'Return to the trail':'Set out','primary','leaf')
   }
   if(name==='pause'){
@@ -166,13 +166,27 @@ export function ui(d,actions){
   if(k.startsWith('tone')){actions.tone(+k.slice(4));return}
   show(g,k)
  }
- function update(g,render){
+ function update(g,render,label){
   if(mode!=='game')return
   let {p,dance:w,quest:q}=g
+  const next=label?.('south')||'keys'
+  if(promptSet!==next){
+   promptSet=next
+   hud.classList.toggle('controller',!!label)
+   for(const [id,key,pos] of [['attack','J','south'],['dash','K','east'],['song','E','west'],['ride','R','north']]){
+    const badge=$('#'+id+' kbd')
+    if(badge)badge.textContent=label?label(pos):key
+   }
+   // The three notes follow the physical left, bottom and right buttons.
+   for(const [i,pos] of ['west','south','east'].entries()){
+    const key=$('[data-do=tone'+i+']')
+    key.lastChild.textContent=label?label(pos):String(i+1)
+   }
+  }
   const task=intent(g)
   if(hint!==task){$('.task').textContent=hint=task}
   const first=g.id===0&&g.k===0&&!g.quest
-  let info=first&&g.t<5.4?'Drag to move  ·  WASD':g.noteT>0?g.note:g.bridge?.v.mode==='^'?(g.bridge.rings===3?'Perfect flight':g.bridge.rings+' of 3 rings · need '+(d.gentle?1:2)):''
+  let info=first&&g.t<5.4?(label?'Left stick to walk · '+label('south')+' to cut':'Drag to move  ·  WASD'):g.noteT>0?g.note:g.bridge?.v.mode==='^'?(g.bridge.rings===3?'Perfect flight':g.bridge.rings+' of 3 rings · need '+(d.gentle?1:2)):''
   if(q?.type==='boss')info=''
   $('#chartButton').hidden=!g.val||!!w
   if($('#ride'))$('#ride').hidden=!!g.bridge||!!g.buddy.pin||q?.type==='burrow'

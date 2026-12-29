@@ -35,7 +35,7 @@ def smooth(rows,n=2):
             t=j/n
             out.append([b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)-a+d))) for a,b,c,d in zip(A,B,C,D)])
     return out+[rows[-1]]
-# Material suffix is the in-game shader. Leading + indicates a luminous filament.
+# Material suffix is the in-game shader. A trailing + indicates a luminous filament.
 ink='11243b';navy='173b55';steel='457891m';pearl='fff1ba';white='f6fafa';glow='6dfff8+';aqua='1bcec8';glass='147293g';gold='ffb330m';orange='ee5519';pink='ff699f+';ice='e4ffff+';lime='deff6a+';sun='ffca54+';red='ff4239+'
 surfaces={};catalog={}
 def asset(label,style=0):
@@ -147,7 +147,7 @@ def export():
             for poly in data.polygons:
                 mat=data.materials[poly.material_index].name
                 color=[int(mat[i:i+2],16) for i in (0,2,4)]
-                sh={'+':1,'m':2,'g':3,'s':4}.get(mat[-1],0)
+                sh={'+':1,'m':2,'g':3,'s':4,'e':5}.get(mat[-1],0)
                 for i in poly.vertices:
                     key=(i,poly.material_index)
                     if key not in lookup:
@@ -164,7 +164,7 @@ def export():
                                     if hit[0] is not None:a-=.105*(1-min(1,hit[3]/1.45))
                             ao[i]=a
                         lookup[key]=len(vert)
-                        vert.append(struct.pack('<fffbbbBBBBB',x,z,-y,round(126*n.x),round(126*n.z),round(-126*n.y),ob['channel'],*[round(ch*(1 if sh==1 else ao[i])) for ch in color],sh))
+                        vert.append(struct.pack('<fffbbbBBBBB',x,z,-y,round(126*n.x),round(126*n.z),round(-126*n.y),ob['channel'],*[round(ch*(1 if sh in (1,5) else ao[i])) for ch in color],sh))
                     idx.append(lookup[key])
         offset=len(out);out+=b''.join(vert)
         out+=struct.pack('<%dH'%len(idx),*idx)

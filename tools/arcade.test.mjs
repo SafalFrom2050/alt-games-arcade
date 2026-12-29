@@ -17,6 +17,15 @@ test('the gallery lists each game exactly once', () => {
   assert.equal((gallery.match(/<img /g) || []).length, games.length)
 })
 
+test('controller labels lead to all supported games and their button guide', () => {
+  const supported = games.filter(g => g.controller)
+  const labeled = [...gallery.matchAll(/class="game" href="([^"]+).html" aria-label="[^"]+" data-controller/g)]
+  assert.deepEqual(labeled.map(m => m[1]), supported.map(g => g.id))
+  assert.equal(supported.length, 7)
+  assert.ok(gallery.includes('Controller games <span>7</span>'))
+  assert.ok(gallery.includes('CONTROLLERS.md'))
+})
+
 for (const { id, title } of games) {
   test(title + ' has a clickable screenshot, a matching launch link and a complete HTML build', async () => {
     const shot = 'screenshots/' + id + '.webp'
@@ -46,7 +55,7 @@ for (const { id, title } of games) {
 }
 
 test('relative links and screenshots in all guides point to existing files', async () => {
-  const guides = ['README.md', 'CREDITS.md', 'CONTRIBUTING.md', ...games.map(({ id }) => 'games/' + id + '/README.md')]
+  const guides = ['README.md', 'AGENTS.md', 'LEARNINGS.md', 'CONTROLLERS.md', 'CREDITS.md', 'CONTRIBUTING.md', ...games.map(({ id }) => 'games/' + id + '/README.md')]
   for (const guide of guides) {
     const file = new URL(guide, root)
     for (const [, href] of (await text(guide)).matchAll(/\]\(([^)]+)\)/g)) {

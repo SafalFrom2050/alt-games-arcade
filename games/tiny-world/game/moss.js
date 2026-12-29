@@ -3,7 +3,7 @@ import {rows} from './moss-pose.js'
 import {rgb} from './mesh.js'
 import {clamp,abs} from './yard.js'
 
-export const hats=[0xf94916,0x53be3c,0x9852fc,0x1dbbe8,0xffb21b]
+export const hats=[0xff3924,0x53be3c,0x9852fc,0x1dbbe8,0xffb21b]
 const stride=14
 // Unpack once at context creation. No geometry or skinning allocations
 // per frame. Both the explorer and conditional equipment use this draw.
@@ -72,13 +72,14 @@ void main(){
   // tangent to the curved face when moving off their original centres.
   float joy=expression.y,focus=expression.z,hurt=expression.w;
   if(abs(color.w-3.)<.1){
-    float x=clamp((abs(p.x)-.127)/.045,-1.,1.);
+    float x=clamp((abs(p.x)-.127)/.059,-1.,1.);
     float dy=-(p.y-1.373)*expression.x+(.012-.031*x*x)*joy+
       (.023*x-.012)*focus-(.017*x+.006)*hurt;
     p.y+=dy;
     p.z+=.2*dy-.004*expression.x;
+    if(color.r<.81||color.b>.65)p.z+=.059*smoothstep(.58,.88,expression.x);
   }else if(abs(color.w-8.)<.1){
-    float u=clamp(p.x/.043,-1.,1.);
+    float u=clamp(p.x/.058,-1.,1.);
     float dx=p.x*(.31*joy-.18*focus-.08*hurt);
     float dy=(.005+.009*u*u)*joy+(.01-.021*u*u)*focus+(.017-.04*u*u)*hurt;
     p.xy+=vec2(dx,dy);
@@ -140,7 +141,10 @@ void main(){
   c+=base*(.48*wet+.12*brass+.13*leaf);
   if(abs(m-3.)<.1){
     float d=abs(local.y-1.373);
-    c=mix(vec3(1.,1.,.81),vec3(1.,.67,.17),smoothstep(.017,.078,d));
+    c=paint.rgb*mix(1.12,.91,smoothstep(.017,.078,d));
+    if(paint.b>.65)c=vec3(1.,.998,.89);
+  }else if(abs(m-8.)<.1){
+    c=paint.rgb;
   }
   c=mix(c,vec3(1.,.64,.49),light.w);
   gl_FragColor=vec4(c,1.);

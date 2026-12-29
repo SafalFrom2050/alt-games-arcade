@@ -4,13 +4,15 @@
 
 Sing a duet with Sedge and wake the sleeping orchards.
 
-[![Sedge and a rider on a grassy hillside above the orchards](../../screenshots/emberwild.webp)](https://gamesp.xyz/alt-games-arcade/emberwild.html)
+[![Nim offers Sedge a hand in a flower-filled clearing](../../screenshots/emberwild.webp)](https://gamesp.xyz/alt-games-arcade/emberwild.html)
 
 ## First moves
 
 **Touch** — Drag on open ground and follow the golden trail. Sing to the flower and echo Sedge’s three notes.
 
 **Keyboard** — Use WASD to walk, E to sing, 1–3 to answer a duet and R to ride.
+
+**Controller** — Walk with the left stick. Use the left face button to sing and the top one to ride. Click the right stick for [all controls](../../CONTROLLERS.md).
 
 ## Development
 

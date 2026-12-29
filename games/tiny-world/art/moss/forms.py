@@ -12,15 +12,17 @@ swatches = {
     'Oak': ('71341f', 1), 'Chestnut': ('a54821', 1), 'Copper': ('d97631', 1),
     'Ginger': ('e79542', 1), 'Leather edge': ('532022', 1),
     'Sole': ('391824', 1), 'Trouser': ('503034', 0),
-    'Glove': ('7f3824', 1), 'Hood': ('6a2f21', 0), 'Hem': ('914729', 0),
-    'Face': ('3b1b21', 0), 'Eye': ('ffefa2', 3), 'Smile': ('ffb666', 8),
+    'Glove': ('60232d', 1), 'Hood': ('eda35c', 0), 'Hem': ('914729', 0),
+    'Face': ('461f2b', 0), 'Eye': ('ffca34', 3), 'Smile': ('210d21', 8),
+    'Iris': ('a95012',3), 'Pupil': ('271022',3), 'Twinkle': ('fffbd9',3), 'Tongue': ('ff9671',8),
+    'Fleece': ('fff2cb',0), 'Biscuit': ('da9c51',0), 'Raspberry': ('ff6431',1), 'Blue mail': ('3287bb',0),
     'Freckle': ('ff6846', 0), 'Lining': ('ffcb84', 0), 'Thread': ('ffce74', 0),
     'Gold': ('ffb734', 2), 'Bright gold': ('ffec87', 2), 'Old gold': ('ce7027', 2),
-    'Trim': ('ffb92b', 0), 'Hat': ('ff481a', 4), 'Spot': ('fff1c2', 0),
-    'Rim': ('ff8b19', 1), 'Collar': ('ffb511', 5), 'Vein': ('dbf042', 7),
+    'Trim': ('ffb92b', 0), 'Hat': ('fa3122', 4), 'Spot': ('fff1c2', 0),
+    'Rim': ('ff9936', 1), 'Collar': ('ffb511', 5), 'Vein': ('dbf042', 7),
     'Leaf': ('90ce27', 7), 'Shadeleaf': ('64a526', 7),
     'Oilskin': ('1e9154',7),
-    'Jade': ('0f746b', 0), 'Emerald': ('199279', 0), 'Dark teal': ('083739', 0),
+    'Jade': ('0d6547', 0), 'Emerald': ('1c875e', 0), 'Dark teal': ('083739', 0),
     'Mail': ('ffdf9f', 0), 'Parchment': ('ffecba', 0), 'Seal': ('cf2921', 1),
     'Dew': ('20e8ee', 6), 'Glint': ('ebfffc', 6),
     'Steel': ('7bcee4', 2), 'Bright steel': ('e8f9f9', 2), 'Groove': ('13839a', 2)
@@ -62,7 +64,7 @@ def material(name):
     p.inputs['Metallic'].default_value = .58 if kind == 2 else 0.
     if kind in (3,6):
         p.inputs['Emission Color'].default_value = mat.diffuse_color
-        p.inputs['Emission Strength'].default_value = 1.8 if kind == 3 else .27
+        p.inputs['Emission Strength'].default_value = .61 if name in ('Eye','Twinkle') else .04 if kind==3 else .27
     if kind in (0,4,5):
         p.inputs['Sheen Weight'].default_value = .055
         n = tree.nodes.new('ShaderNodeTexNoise')

@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from './gamepad.js'
 import {createGameUi} from './skyloop-game-ui.js'
 import {fitCanvas} from './skyloop-mobile.js'
 import {clamp,bearing} from './yard.js'
@@ -268,7 +269,7 @@ function render(){
   drawLights(game,cam,clock,dt,width,height,{title,preview,stick:ctrl.stick,aim:q,left,bottom})
   if(!title&&!preview&&mode==='play'){
     by('hud').hidden=!!(game.finale||game.burst)
-    if(!by('hud').hidden)panel.hud(game,q,touch)
+    if(!by('hud').hidden)panel.hud(game,q,touch,pad.label)
   }
 }
 function finish(){
@@ -276,9 +277,36 @@ function finish(){
     best=Math.max(best,game.score);remember();reset();silence();mode='results';panel.results(game)
   }else menu('finish')
 }
+let hand=null,pulse=0
+const pad=controller({
+  mode:()=>mode+(stack.at(-1)||''),root:()=>by('start'),primary:'#play,button.gold:not([data-act=new])',
+  active:()=>mode==='play',pause:()=>menu('pause'),back,start:()=>mode==='title'?begin():back(),
+  bindings:[['Stick','Move'],['Right-stick','Look'],['south','Leap / rise'],['west','Strike / dive'],['east rt','Dash'],['north','Interact'],['lt','Face objective'],['lb','Pack'],['rb','Map'],['l3','Heal']],
+  clear(){hand=null;pulse=0},
+  play(p,seconds){
+    if(game.outcome||game.finale||game.burst)return
+    hand=p;pulse|=p.pressed
+    if(p.rx||p.ry){
+      game.face=null
+      game.pitch=clamp(game.pitch+p.ry*seconds*1.66,-.31,.57)
+    }
+    for(const [mask,id] of [[padKey.north,'use'],[padKey.lt,'focus'],[padKey.lb,'pack'],[padKey.rb,'map'],[padKey.l3,'heal']]){
+      if(p.hit(mask)){action(id);return}
+    }
+  }
+})
+function input(){
+  const control=ctrl.read()
+  if(!hand)return control
+  const buttons=hand.held|pulse
+  pulse=0
+  return {x:hand.x,z:-hand.y,look:hand.rx,leap:!!(buttons&padKey.south),
+    strike:!!(buttons&padKey.west),boost:!!(buttons&(padKey.rt|padKey.east))}
+}
 function loop(now){
   requestAnimationFrame(loop)
   if(document.hidden||lost)return
+  if(!preview)pad.poll(now)
   if(outfit){
     if(dirty||now-shownAt>=50){
       outfit.render(paint,width,height,now*.001)
@@ -291,7 +319,7 @@ function loop(now){
   dt=last?clamp((now-last)/1000,0,.128):0;last=held=now;clock+=dt
   if(mode==='title'){render();return}
   bank+=dt
-  while(bank>=DT&&!game.tale&&!game.outcome){tick(game,ctrl.read());bank-=DT}
+  while(bank>=DT&&!game.tale&&!game.outcome){tick(game,input());bank-=DT}
   if(prefs.graphics==='auto'){
     if(dt>.032)slow++
     if(++frames>=80){

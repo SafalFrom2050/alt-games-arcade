@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from '../../shared/gamepad.js'
 import {ocean} from './scene.js'
 import {dive,update,step,select,tag} from './dive.js'
 import {library,record,count,numberOfCrew} from './progress.js'
@@ -177,8 +178,24 @@ export function game(canvas,ui){
    keyboard.add(e.code)
  })
  window.addEventListener('keyup',e=>{keyboard.delete(e.code);if(e.code==='Enter')release({pointerId:'keyboard'})})
+ let helm=null
+ const pad=controller({
+   mode:()=>mode,active:()=>mode==='play',pause:freeze,root:()=>ui,
+   back:()=>tap('back'),start:()=>tap(mode==='title'?(save.mid?'resume':count(save)?'chart':'intro'):'back'),
+   view:()=>tap('course'),
+   bindings:[['Stick','Turn / thrust / reverse'],['Right-stick','Depth'],['lb rb','Dive / rise'],['south','Sonar'],['west lt','Tether, reverse to pull'],['east rt','Boost'],['north','Lamp'],['l3','Change focus'],['view','Course chart']],
+   clear(){helm=null},
+   play(p){
+     helm=p
+     if(p.hit(padKey.south))pressed.ping=true
+     if(p.hit(padKey.north))pressed.light=true
+     if(p.hit(padKey.l3))pressed.focus=true
+   }
+ })
  function input(){
    const k=(a,b)=>keyboard.has(a)||keyboard.has(b),held=x=>{for(let j of hold.values())if(j===x)return true;return false}
+   if(helm)return {go:-helm.y,turn:helm.x,lift:+helm.down(padKey.rb)-helm.down(padKey.lb)||-helm.ry,
+     boost:helm.down(padKey.east|padKey.rt),tether:helm.down(padKey.west|padKey.lt),...pressed}
    return {go:stick.pull&&held('tether')?-1:stick.y||(+k('KeyW','ArrowUp')-k('KeyS','ArrowDown')),turn:stick.x||(+k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')),
     lift:+(held('rise')||k('KeyR'))-(held('sink')||k('KeyF')),boost:held('boost')||k('ShiftLeft','ShiftRight'),tether:held('tether')||k('KeyE'),...pressed}
  }
@@ -232,6 +249,7 @@ export function game(canvas,ui){
  function frame(now){
    let delta=(now-prev)/1000;prev=now
    if(!lost&&!document.hidden){
+     pad.poll(now)
      let dt=clamp(delta,0,.125)
      const live=mode==='play'
      if(live||mode==='title'||mode==='ending'||mode==='chart'||mode==='brief')t+=dt*(opt.motion?.31:1)
@@ -251,7 +269,7 @@ export function game(canvas,ui){
         boot.rig=save.rig
         cam=gl.render(world,t,demo,opt.compact||quality.low,opt.motion)
         menuDraw=now
-        if(mode==='play')instruments(g,cam,input())
+        if(mode==='play')instruments(g,cam,input(),pad.label)
      }
    }
    requestAnimationFrame(frame)

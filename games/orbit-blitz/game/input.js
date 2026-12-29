@@ -1,3 +1,4 @@
+import {keys as padKey} from '../../shared/gamepad.js'
 import {clamp,hypot,abs} from './gl.js'
 // Each physical contact owns exactly one role until it ends or is cancelled.
 export class Controls{
@@ -52,7 +53,7 @@ export class Controls{
  }
  which(id){for(const [k,p] of this.down)if(p.id===id)return k}
  clear(){
-  this.down.clear();this.keys.clear();this.queue={};this.x=0;this.z=0
+  this.down.clear();this.keys.clear();this.queue={};this.stick=null;this.x=0;this.z=0
   this.root.querySelectorAll('.pressed').forEach(el=>el.classList.remove('pressed'))
   const base=this.root.querySelector('#base')
   if(base)base.style.cssText=''
@@ -84,7 +85,28 @@ export class Controls{
    this.root.querySelector('#stick').style.transform='translate('+this.x*lim+'px,'+this.z*lim+'px)'
   }
  }
+ unplug(){
+  this.stick=null
+  for(const [role,p] of this.down)if(p.id==='pad')this.finish(role,true)
+ }
+ controller(p){
+  this.stick=p
+  if(p.x||p.y)this.game.go()
+  for(const [role,mask] of [['shoot',padKey.rt|padKey.west],['pass',padKey.south|padKey.lb],['dash',padKey.east|padKey.rb]]){
+   if(p.hit(mask))this.begin(role,'pad',innerWidth/2,innerHeight/2)
+   const hold=this.down.get(role)
+   if(hold?.id!=='pad')continue
+   // A spring-loaded aim stick may centre just before the trigger lifts.
+   // Retain the last deliberate aim for that touch, including the final frame.
+   if(p.rx||p.ry){
+    hold.padAim={aim:p.rx*1.52,curl:-p.ry}
+    hold.padLead={lead:p.rx,chip:p.ry<-.35}
+   }
+   if(!p.down(mask))this.finish(role)
+  }
+ }
  aim(p){
+  if(p.padAim)return p.padAim
   const k=this.keys
   const side=Number(k.has('KeyE'))-Number(k.has('KeyQ'))
   let aim=side?side*1.345:abs(p.dx)>5?clamp(p.dx/Math.min(60,Math.max(16,(p.dx>0?innerWidth-p.x:p.x)*.59)),-1.54,1.54):undefined
@@ -92,6 +114,7 @@ export class Controls{
   return {aim,curl}
  }
  passAim(p){
+  if(p.padLead)return {lead:p.padLead.lead,chip:p.padLead.chip||this.game.m.t-p.start>.215}
   return {chip:p.dy<-19||this.game.m.t-p.start>.215,lead:clamp(p.dx/Math.min(60,Math.max(16,(p.dx>0?innerWidth-p.x:p.x)*.59)),-1,1)}
  }
  finish(role,cancel=false){
@@ -112,8 +135,8 @@ export class Controls{
  }
  read(consume=true){
   const k=this.keys
-  const x=this.x||Number(k.has('KeyD')||k.has('ArrowRight'))-Number(k.has('KeyA')||k.has('ArrowLeft'))
-  const z=this.z||Number(k.has('KeyS')||k.has('ArrowDown'))-Number(k.has('KeyW')||k.has('ArrowUp'))
+  const x=this.stick?.x||this.x||Number(k.has('KeyD')||k.has('ArrowRight'))-Number(k.has('KeyA')||k.has('ArrowLeft'))
+  const z=this.stick?.y||this.z||Number(k.has('KeyS')||k.has('ArrowDown'))-Number(k.has('KeyW')||k.has('ArrowUp'))
   const p=this.down.get('shoot')
   const v={x,z,...this.queue}
   if(p?.owner&&this.game.m.active===p.slot)Object.assign(v,{hold:true,...this.aim(p)})

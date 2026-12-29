@@ -116,7 +116,9 @@ kbd{position:absolute;top:-8px;padding:.1em .34em;border-radius:4px;color:#fff4c
  .subtitle{display:none}
  .logo{margin-top:23px}
 }
-@media (pointer:coarse){kbd{display:none}}
+@media (pointer:coarse){#ui:not(.controller) kbd{display:none}}
+#ui.controller kbd{font:800 12px/1.2 system-ui;min-width:17px;text-align:center;border-radius:8px}
+#ui.controller .key{font-weight:800;font-size:.95rem}
 @container (aspect-ratio>1.16){
  .splash{right:52%;justify-content:center;gap:6vh}
  .logo{width:min(41vw,66vh,520px);margin:0}

@@ -12,6 +12,8 @@ Bank a winning shot off the wall in two-a-side football.
 
 **Keyboard** — Use WASD to run, K to pass and Space to shoot or tackle.
 
+**Controller** — Hold the right trigger to charge and use the right stick to aim. Release to shoot. Click the right stick for [all controls](../../CONTROLLERS.md).
+
 ## Development
 
 [Entry point](game/main.js) · [Game files](game/) · [Blender files and generators](art/) · [Tests](tests/)

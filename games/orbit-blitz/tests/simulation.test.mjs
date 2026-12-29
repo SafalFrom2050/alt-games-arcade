@@ -137,7 +137,12 @@ test('distinct press decisions, defence, interceptions and inactive player',()=>
 test('all models, indexed meshes and rigid animation bindings in the actual export',async()=>{
  const raw=await readFile(new URL('../game/orbit.bin',import.meta.url))
  let n=raw.readUInt32LE(0),list=JSON.parse(raw.subarray(4,4+n).toString())
- for(const [key] of roster)assert.equal(list[key][3].length,17)
+ for(const [key] of roster){
+  const joints=list[key][3]
+  assert.equal(joints.length,18)
+  assert.deepEqual(joints,list['Flight suit'][3])
+  assert.deepEqual(joints[17].slice(0,2),['lids',2])
+ }
  for(const name of ['Luma','Wake Cup','Posts','Terrace','Sunseed','Flight suit'])assert(list[name])
  for(const [key,[off,nv,ic,rig]] of Object.entries(list)){
   const start=4+n+off

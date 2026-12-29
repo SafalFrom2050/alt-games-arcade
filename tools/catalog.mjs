@@ -6,32 +6,32 @@ export const games = [
     tagline: 'Ride eight sky guardians to carry a warning home.'
   },
   {
-    id: 'abysslight', title: 'Abysslight', genre: 'Deep sea rescue',
-    alt: 'A yellow submarine and a luminous whale beneath shafts of light',
+    id: 'abysslight', controller: true, title: 'Abysslight', genre: 'Deep sea rescue',
+    alt: 'Kestrel follows Iris, a glowing blue ray, through shafts of light',
     tagline: 'Find the missing crew before your air runs out.'
   },
   {
-    id: 'voltbreak', title: 'Voltbreak', genre: 'Rooftop parkour',
-    alt: 'A courier swings between towers above a city street',
+    id: 'voltbreak', controller: true, title: 'Voltbreak', genre: 'Rooftop parkour',
+    alt: 'A winged courier gliding over Caelo at sunset',
     tagline: 'Chain a cable swing into a glide across the city.'
   },
   {
-    id: 'orbit-blitz', title: 'Orbit Blitz', genre: 'Arena football',
+    id: 'orbit-blitz', controller: true, title: 'Orbit Blitz', genre: 'Arena football',
     alt: 'Three space league players chasing a glowing ball on the pitch',
     tagline: 'Bank a winning shot off the wall in two-a-side football.'
   },
   {
-    id: 'ironbloom', title: 'Ironbloom', genre: 'Mech duels',
-    alt: 'A brass diving suit facing a towering machine in a flooded garden',
+    id: 'ironbloom', controller: true, title: 'Ironbloom', genre: 'Mech duels',
+    alt: 'Keeper catches a punch from Orris, an antlered guardian, in a flooded garden',
     tagline: 'Catch a giant’s swing and break its glowing seals.'
   },
   {
-    id: 'emberwild', title: 'Emberwild', genre: 'Creature adventure',
-    alt: 'Sedge and a rider on a grassy hillside above the orchards',
+    id: 'emberwild', controller: true, title: 'Emberwild', genre: 'Creature adventure',
+    alt: 'Nim offers Sedge a hand in a flower-filled clearing',
     tagline: 'Sing a duet with Sedge and wake the sleeping orchards.'
   },
   {
-    id: 'sundial-gt', title: 'Sundial GT', genre: 'Island racing',
+    id: 'sundial-gt', controller: true, title: 'Sundial GT', genre: 'Island racing',
     alt: 'A red sports car landing on the dirt track at Suncrest Ridge',
     tagline: 'Race island roads or take a detour onto a dirt trail.'
   },
@@ -56,8 +56,8 @@ export const games = [
     tagline: 'Sail for Marigold and hunt down the three keys.'
   },
   {
-    id: 'tiny-world', title: 'Tiny World', genre: 'Garden quest',
-    alt: 'Moss standing beside a ladybird beneath towering garden leaves',
+    id: 'tiny-world', controller: true, title: 'Tiny World', genre: 'Garden quest',
+    alt: 'Moss in a red mushroom cap under giant garden leaves',
     tagline: 'Help Moss build a shelter and find the silent bell.'
   }
 ]

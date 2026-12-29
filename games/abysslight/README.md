@@ -4,13 +4,15 @@
 
 Find the missing crew before your air runs out.
 
-[![A yellow submarine and a luminous whale beneath shafts of light](../../screenshots/abysslight.webp)](https://gamesp.xyz/alt-games-arcade/abysslight.html)
+[![Kestrel follows Iris, a glowing blue ray, through shafts of light](../../screenshots/abysslight.webp)](https://gamesp.xyz/alt-games-arcade/abysslight.html)
 
 ## First moves
 
 **Touch** — Send a sonar pulse and follow it to Mara. Steer with the left stick. Switch on the lamp and hold Tether within 13 metres.
 
 **Keyboard** — Use WASD to steer, R and F to change depth, Space for sonar and E for the tether.
+
+**Controller** — Use the left stick to steer, the right to change depth and the bottom button to ping. Click the right stick for [all controls](../../CONTROLLERS.md).
 
 ## Development
 

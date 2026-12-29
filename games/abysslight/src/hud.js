@@ -22,7 +22,7 @@ export function cockpit(){
  </div><div id="depth">${control('rise','Rise','up')}${control('sink','Dive','down')}</div>
  <div id="wake"><b></b><small></small></div><div id="edge"></div></main>`
 }
-export function instruments(g,cam,keys){
+export function instruments(g,cam,keys,padLabel){
  const hud=document.getElementById('hud')
  if(!hud)return
  const el=id=>document.getElementById(id)
@@ -42,7 +42,7 @@ export function instruments(g,cam,keys){
  el('airfill').style.transform='scaleX('+Math.round(1000*g.oxygen/g.tank)/1000+')'
  text('dest',intro?'First contact':p.name.split(' ·')[0])
  text('meters',intro?'':Math.round(d)+' m')
- text('task',intro?'Tap Sonar to begin':hint(g,p))
+ text('task',intro?(padLabel?'Sonar · '+padLabel('south')+' to begin':'Tap Sonar to begin'):hint(g,p))
  let col=p.k==='O'?'#6efcff':p.k==='A'?'#b2ff7f':p.k==='E'?'#ffa0e6':g.way?'#a3faff':'#ffda71'
  const delta=turn(angle(g,b)-g.yaw)
  hud.style.setProperty('--signal',col)

@@ -4,13 +4,15 @@
 
 Chain a cable swing into a glide across the city.
 
-[![A courier swings between towers above a city street](../../screenshots/voltbreak.webp)](https://gamesp.xyz/alt-games-arcade/voltbreak.html)
+[![A winged courier gliding over Caelo at sunset](../../screenshots/voltbreak.webp)](https://gamesp.xyz/alt-games-arcade/voltbreak.html)
 
 ## First moves
 
 **Touch** — Tap Jump on yellow. Hold Cable at cyan, release in lime and slide onto Wing to glide.
 
 **Keyboard** — Use WASD to steer, Space to jump or glide and E to work the cable.
+
+**Controller** — Press the bottom button to jump and hold it to glide. Hold the left face button to hook. Click the right stick for [all controls](../../CONTROLLERS.md).
 
 ## Development
 

@@ -44,7 +44,7 @@ export function mainScreen(s,ok){
  <div class="row">${button('map','Chart','','atlas')}${button('forge','Forge','','hammer')}${button('spar','Spar','','guard')}</div></div></section>`
 }
 export function intro(){
- return page('A pilot’s tale',crest+stamp('The drowned foundry')+`<h3>My name is Kit.</h3><p>When the tide took our street, my brother Ivo went down with the diving bell. I stayed up here with Mum’s last garden.</p><p>Only these roots can carry air through salt water. I grafted them onto the shoulders of a bronze dredger. I call her Keeper.</p><p>The giants have locked into their fighting stances. A clean blow to the seals will set them free.</p><p class="quote">This morning, something rang beneath the waves.</p>`,btn('first','Take the helm'),'title','narrative')
+ return page('A pilot’s tale',crest+stamp('The drowned foundry')+`<h3>My name is Kit.</h3><p>When the tide took our street, my brother Ivo went down with the diving bell. I stayed up here with Mum’s last garden.</p><p>Only these roots can carry air through salt water. I planted them in the air tank of a bronze dredger. A flower opened on her helmet. I call her Keeper.</p><p>The giants have locked into their fighting stances. A clean blow to the seals will set them free.</p><p class="quote">This morning, something rang beneath the waves.</p>`,btn('first','Take the helm'),'title','narrative')
 }
 export function brief(s,id,mode){
  const q=book[id],ch=chapters[q.zone],r=rivals[q.rival]
@@ -146,7 +146,7 @@ export function hud(s){
  <div id="banner"></div><div id="lesson"></div><div id="veil"></div></section>`
 }
 let hudRoot,pads
-export function paint(g,w){
+export function paint(g,w,label){
  const $=id=>document.getElementById(id)
  if(hudRoot!==$('hud')){
    hudRoot=$('hud')
@@ -167,7 +167,8 @@ export function paint(g,w){
  if(command.hidden!==!action)command.hidden=!action
  if(command.style.getPropertyValue('--signal')!==color)command.style.setProperty('--signal',color)
  command.classList.toggle('now',flash||rest)
- set('call',action)
+ const prompt=label&&key&&action&&({guard:'south',left:'west',right:'east',core:'north',west:'lb',east:'rb',bloom:'rt'})[key]
+ set('call',prompt?label(prompt)+' · '+action:action)
  set('detail',wind?(g.echo===1?'Second bell':names[g.token])+(g.lock?' · seal '+(g.lock.pos+1):''):rest?(!g.open?'Wait for a catch':g.hot?'Vent heat':g.pollen===100?'Bloom ready':g.counter&&g.target!==0&&g.level>0?'Core vents heat':'Opening'):'')
  const rail=$('line')
  rail.firstChild.style.transform='scaleX('+clamp(g.left/g.dur)+')'
@@ -197,6 +198,6 @@ export function paint(g,w){
  if(g.status==='won')card='Freed'
  if(g.status==='lost')card='Hull breached'
  if(link&&g.dur>1)card=g.lock.title+' · break '+count(g.lock.pattern.length,'link')
- set('banner',card);set('lesson',g.lesson)
+ set('banner',card);set('lesson',!label||!g.lesson?g.lesson:g.tip===1?'Catch the antlers. Press '+label('south')+' on gold.':g.tip===3?'Red rush. Dodge with '+label('lb')+' or '+label('rb')+'.':g.lesson+'  '+label(['west','north','east'][g.target+1]))
  $('veil').style.opacity=w.p.reduce?'0':String(g.hurt*1.3)
 }

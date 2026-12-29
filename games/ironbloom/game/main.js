@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from '../../shared/gamepad.js'
 import {World} from './world.js'
 import {unpack,clamp} from './matrix.js'
 import {plan,input,tick,DT,snapshot} from './duel.js'
@@ -267,10 +268,43 @@ function advance(dt,draw=true,wall=dt){
  previous=now
  w.resize(wall,screen==='game'&&!forced)
  w.render(q,view==='duel'||view==='photo'?g.time:p.reduce?0:now,view,pan,ev,hidden)
- if(screen==='game'&&!hidden)ui.paint(g,w)
+ if(screen==='game'&&!hidden)ui.paint(g,w,pad.label)
 }
+let lean=0,buttonLabel=null
+const pad=controller({
+ mode:()=>screen,root:()=>root,active:()=>screen==='game'||screen==='photo',
+ pause:()=>screen==='photo'?back():pause(),back,
+ start:()=>{if(screen==='pause')resume();else if(screen==='title')command('continue');else back()},
+ bindings:[['south','Guard on gold'],['west','Left strike'],['north','Core strike'],['east','Right strike'],['lb rb','Dodge left / right'],['lt rt','Bloom'],['Stick','Dodge or frame a photo']],
+ clear(){lean=0;if(buttonLabel){buttonLabel=null;previous=-1}},
+ play(p,dt){
+   if(screen==='photo'){
+     if(p.hit(padKey.east|padKey.south))return back()
+     if(p.x||p.y||p.rx||p.ry){
+       w.photo.az=clamp(w.photo.az+(p.x||p.rx)*dt*1.38,.19,1.58)
+       w.photo.zoom=clamp(w.photo.zoom-(p.y||p.ry)*dt,.74,1.55)
+       root.querySelector('#photo span')?.remove();previous=-1
+     }
+     return
+   }
+   if(!buttonLabel&&p.active){buttonLabel=p.label;previous=-1}
+   const tilt=Math.abs(p.x)>.51?Math.sign(p.x):Math.abs(p.x)<.24?0:lean
+   let k
+   if(p.hit(padKey.south))k='guard'
+   else if(p.hit(padKey.west))k='left'
+   else if(p.hit(padKey.east))k='right'
+   else if(p.hit(padKey.north))k='core'
+   else if(p.hit(padKey.lb))k='west'
+   else if(p.hit(padKey.rb))k='east'
+   else if(p.hit(padKey.lt|padKey.rt))k='bloom'
+   else if(tilt&&tilt!==lean)k=tilt<0?'west':'east'
+   lean=tilt
+   if(k)input(g,k)
+ }
+})
 function animate(n){
  if(forced)return
+ if(!lost)pad.poll(n)
  const gap=(n-last)/1000,wall=clamp(gap,0,.125)
  // A missed presentation must not use up the end of a guard window.
  // Hold the first frame back. Sustained low frame rates still advance.

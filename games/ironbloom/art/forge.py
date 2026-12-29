@@ -1,186 +1,231 @@
-"""Run with Blender bpy 5.2 or Blender's --background --python."""
+"""The Stillsea prizefighters. Run in a Blender 5.2 Python environment."""
 import sys,os
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+if os.environ.get('BPY_RUNTIME'):sys.path.append(os.environ['BPY_RUNTIME'])
 from foundry import *
-from lineages import anatomy
+from masks import face
+from lineages import crown,fan,hand
 
 ink='2023381';iron='39405b1';coal='151c301';bone='ffebc6';brass='db833e1';gold='ffcb651';red='a034351';copper='8d42301'
-mint='66fff42';rose='ff536d';petal='ffad99';white='fff0cf2';moss='087063';jade='20ad75';lime='bfd855'
+mint='53eeb32';rose='ff536d';petal='ffad99';white='fff0cf2';moss='087063';jade='20ad75';lime='bfd855'
+navy='13333c';teal='195559';ocher='d983301';honey='ffbd521';umber='71341d';chestnut='a04b28';cherry='c72631'
 def cycle(dx=0,dy=0,dz=0,y=0):
     return [(f,(s*dx,s*dy,s*dz),(0,y*s,0)) for f,s in [(1,0),(23,1),(46,0),(68,-1),(91,0)]]
-def garden(a,r,count=9):
-    a=V(a)
-    for j in range(count):
-        t=T*j/count;u=V((cos(t),rnd(.12,.92),sin(t)))
-        p=a+u*r*rnd(.18,.86)
-        leaf(a,p+u*r*.6,r*.22,pick(moss,jade,lime),(0,r*.3,0))
-        leaf(p,p+V((rnd(),rnd(.3,1),rnd()))*r*.67,r*.14,pick(moss,jade,lime),(0,r*.1,0),detail=True)
-        if j%3!=1:
-            p+=Y*r*.22;s=r*rnd(.3,.5)
-            for k in range(6):
-                t2=k*T/6;d=V((cos(t2),rnd(.25,.95),sin(t2)))*s
-                leaf(p,p+d,s*.36,pick(rose,petal,'e83558','ff8794'),(0,-s*.22,0),side=(-sin(t2),0,cos(t2)))
-            bulb(p+Y*s*.25,(s*.24,s*.3,s*.24),gold,6,4,detail=True)
-def hub(a,d,r,core=mint,mat=brass,teeth=10):
-    a=V(a);d=V(d);u,v=basis(d)
-    for j,(s,c) in enumerate([(1,ink),(.93,mat),(.81,copper),(.68,coal),(.45,gold),(.35,core)]):
-        rod(a+d*(r*j*.064),a+d*(r*(j+1)*.064),r*s,c,14,edge=.035)
-    for j in range(teeth):
-        t=T*j/teeth;w=u*cos(t)+v*sin(t)
-        rod(a+d*r*.24+w*r*.51,a+d*r*.24+w*r*.79,r*.047,gold,5,True,False,0)
-def leg(s,monster,hue,trim):
+
+def sash(giant=False,color=cherry):
+    # The two silk tails move independently. Keep both clear of the chest seal.
+    r=.58 if giant else .493
+    for h,tilt,col in [(1.702,.119,color),(1.808,-.167,'e24039' if not giant else color)]:
+        d=V((tilt,1,0))
+        rod(Y*h-.111*d,Y*h+.102*d,r,col,18,p=.85)
+    for s in [-1,1]:
+        x=s*.117
+        z=.417 if giant else -.37
+        joint('silk'+str(s),(x,1.765,z),'chest',cycle(dx=.085*s,dz=.115*s))
+        rows=[]
+        for j in range(12):
+            f=j/11
+            w=.125+.068*f
+            u=.11*f if giant else .23*f
+            v=1.8-f*(1.227+.108*s if giant else 1.075+.123*s)
+            b=.49*f if giant else -.935*f
+            t=.041*sin(f*6-.3*s)
+            # Curved lengthwise fold with a narrow gold edge.
+            row=[]
+            for i in range(10):
+                a=i*T/10
+                row.append((x+s*u+w*cos(a),v+.079*cos(a)*s,z+b+t+.046*sin(a)+.033*cos(2*a)))
+            rows.append(row)
+        skin(rows[:-1],color)
+        skin(rows[-2:],honey)
+
+def leg(s,giant,cloth,trim):
     k=str(s);x=s*.47
     joint('hip'+k,(x,1.55,0))
-    rod((x,1.6,0),(1.22*x,.86,.18),(.32,.235),ink,10)
-    bulb((x*1.22,1.31,.06),(.34,.35,.32),hue,9,5,.68,soft=not monster)
+    sweep([(x*.8,1.665,0,.23,.235),(x*.97,1.52,0,.316,.316),(x*1.1,1.19,.098,.347,.359),
+           (x*1.2,.996,.15,.276,.308),(x*1.22,.872,.174,.226)],cloth,12)
+    if not giant:
+        sweep([(x*.95,1.584,0,.284),(x*1.046,1.479,.04,.345),(x*1.16,1.31,.086,.369)],ocher,12)
+        rod((x*1.119,1.322,.077),(x*1.175,1.252,.093),.376,honey,12)
     joint('knee'+k,(x*1.22,.86,.18),'hip'+k)
-    bulb((x*1.22,.85,.19),(.263,.234,.24),iron,8,5)
-    sweep([(x*1.22,.93,.31,.16,.22),(x*1.3,.75,.2,.36,.34),(x*1.38,.41,0,.31,.3),(x*1.43,.24,0,.29,.24)],hue,9,not monster,.63)
-    rod((x*1.38,.32,0),(x*1.38,.45,0),.335,trim,9)
+    bulb((x*1.22,.87,.174),(.261,.281,.252),cloth,10,6)
+    if giant:
+        sweep([(x*.99,1.32,.079,.258),(x*1.15,1.172,.146,.371,.376),(x*1.247,.94,.18,.396,.393),
+               (x*1.36,.68,.09,.316,.321),(x*1.41,.466,.027,.234,.246),(x*1.43,.36,.018,.143)],cloth,12,p=.83)
+        rod((x*1.42,.27,0),(x*1.41,.409,.03),(.164,.19),trim,12)
+    else:
+        wraps((x*1.245,.763,.146),(x*1.415,.311,.012),.269,.162,4)
+        rod((x*1.4,.213,0),(x*1.407,.372,.036),(.17,.201),umber,11)
     joint('foot'+k,(x*1.42,.27,0),'knee'+k)
-    bulb((x*1.44,.15,.16),(.39,.194,.59),ink,9,5,.57)
-    if monster:
-        for j in [-1,0,1]:
-            sweep([(x*1.46+.19*j,.27,.18,.148),(x*1.48+.21*j,.23,.53,.14),(x*1.5+.24*j,.04,.89-.09*abs(j),.01)],trim,6,False)
-    else:bulb((x*1.46,.24,.29),(.35,.13,.41),brass,9,5,.6)
+    if giant:
+        sweep([(x*1.42,.236,-.23,.129,.093),(x*1.42,.199,-.084,.218,.193),(x*1.42,.142,.178,.244,.143),
+               (x*1.42,.104,.409,.289,.103),(x*1.42,.087,.561,.233,.063),(x*1.42,.081,.671,.063,.031)],'251c37',11)
+        for j in [-1,1]:
+            sweep([(x*1.42+j*.09,.21,.31,.044),(x*1.42+j*.112,.14,.505,.055),(x*1.42+j*.116,.052,.651,.015)],trim,6)
+    else:
+        bulb((x*1.44,.112,.163),(.253,.069,.427),ocher,11,5,.62)
+        bulb((x*1.44,.212,.116),(.251,.143,.387),umber,12,6,.72)
+        bulb((x*1.44,.196,.296),(.249,.128,.26),chestnut,11,6,.8)
+        rod((x*1.439,.19,0),(x*1.418,.215,.028),.251,honey,11,edge=0)
+
+def wraps(a,b,r,t,count):
+    a=V(a);d=V(b)-a
+    rod(a,b,(r*.86,t*.86),'bc8261',10)
+    for i in range(count):
+        q=i/count;j=(i+1)/count
+        rod(a+d*q,a+d*j,(r+(t-r)*q,r+(t-r)*j),['ffdea6','f4c58e','ffe1ac'][i%3],11,edge=.095)
+
+def visor(center,r,glow,trim,steel):
+    a=V(center)
+    rod(a-Z*.118,a+Z*.024,r,trim,24)
+    bulb(a+Z*.026,(r*.913,r*.926,r*.251),steel,24,9)
+    ring(a+Z*.083,Z,r*.877,r*.073,honey,24,6)
+    for s in [-1,1]:
+        def p(x,y):
+            return tuple(a+V((s*r*x,r*y,r*(.081+.253*sqrt(max(.1,1-x*x-y*y))))))
+        sweep([(*p(.156,-.184),.007),(*p(.282,-.166),.071,.022),(*p(.431,-.059),.084,.021),
+               (*p(.558,.081),.053,.017),(*p(.691,.235),.002)],glow,9,side=(0,1,0))
+        bulb(p(.33,-.093),(.018,.028,.027),white,7,4)
+
+def bud():
+    joint('bud',(0,3.913,0),'head',cycle(.098,dz=.134))
+    sweep([(0,3.84,.013,.05),(.018,4.046,-.007,.033),(-.024,4.178,.01,.026)],moss,8)
+    for s in [-1,1]:
+        sweep([(.004,3.983,0,.024,.018),(.196*s,4.102,-.034,.132,.056),(.36*s,4.142,-.057,.103,.035),
+               (.569*s,4.195,-.071,.002,.004)],jade if s<0 else '67b544',8,side=(0,1,0))
+    for j in range(7):
+        a=T*j/7;u=V((cos(a),0,sin(a)));v=Y.cross(u)
+        at=Y*4.063
+        sweep([(*at,.034,.039),(*(at+Y*.089+u*.128),.111,.108),(*(at+Y*.181+u*.201),.103,.077),
+               (*(at+Y*.289+u*.261),.063,.044),(*(at+Y*.369+u*.269),.003,.004)],
+               ['ef3457','ff56752','db2046','fd4665'][j%4],9,side=v)
+    sweep([(0,4.121,0,.07),(0,4.29,0,.157),(0,4.401,0,.131),(0,4.565,.02,.002)],'ff8b962',10)
+
 def hero():
     start('Keeper')
     joint('chest',(0,1.58,0),motion=cycle(.024,y=.03))
-    bulb((0,1.7,0),(.61,.33,.43),coal,12,6,.65)
-    for j in range(4):
-        rod((0,1.6+.158*j,0),(0,1.78+.158*j,0),(.49+.062*j,.58+.055*j),[copper,brass,ink,copper][j],12,p=.67)
-    sweep([(0,1.94,0,.5,.38),(0,2.2,0,.87,.57),(0,2.7,0,1.03,.61),(0,2.92,0,.81,.51),(0,3.02,0,.46,.4)],brass,16,True,.64)
-    hub((0,2.46,.525),Z,.39)
-    bulb((0,2.46,-.46),(.76,.67,.28),copper,14,7,.63)
-    hub((0,2.46,-.65),-Z,.589,mint,brass,18)
-    joint('rotor',(0,2.46,-.84),'chest',cycle(dz=.56))
-    ring((0,2.46,-.845),Z,.44,.027,gold,28,5)
-    for j in range(7):
-        t=T*j/7
-        leaf((.15*cos(t),2.46+.15*sin(t),-.903),(.406*cos(t+.51),2.46+.406*sin(t+.51),-.9),.063,mint,(0,0,-.023),side=(-sin(t),cos(t),0))
+    bulb((0,1.575,0),(.538,.284,.411),navy,14,7)
+    sweep([(0,1.754,0,.455,.387),(0,2.01,0,.473,.401),(0,2.236,0,.662,.462),
+           (0,2.586,0,.872,.55),(0,2.744,0,.829,.488),(0,2.883,0,.471,.305)],teal,18)
+    sweep([(0,2.004,.293,.085,.089),(0,2.25,.332,.472,.18),(0,2.61,.308,.761,.275),
+           (0,2.754,.281,.677,.204),(0,2.844,.184,.289,.179)],ocher,14)
+    rod((0,2.784,0),(0,2.973,0),.48,honey,18)
+    # The seed bottle doubles as a readable mark when fighting from behind.
+    for lo,hi,r,c in [(1.943,2.811,.457,umber),(2.046,2.733,.467,'9950241'),(2.702,2.822,.479,honey),(1.973,2.083,.48,ocher)]:
+        rod((0,lo,-.54),(0,hi,-.54),r,c,18)
+    joint('rotor',(0,2.46,-.84),'chest')
+    sweep([(0,2.204,-1.011,.028),(0,2.384,-1.019,.029),(.033,2.441,-1.02,.023)],mint,7)
+    for s in [-1,1]:
+        sweep([(0,2.365,-1.013,.025),(.109*s,2.451,-1.008,.083,.021),(.208*s,2.503,-.971,.069,.018),
+               (.305*s,2.547,-.907,.003,.003)],mint,8,side=(0,1,0))
     joint('head',(0,2.95,0),'chest',cycle(dy=.27))
-    rod((0,2.86,0),(0,3.25,0),.31,coal)
-    bulb((0,3.3,.05),(.43,.46,.41),ink,14,8,.75)
-    bulb((0,3.44,.01),(.455,.364,.44),brass,14,8,.78)
-    bulb((0,3.348,.35),(.345,.13,.12),coal,12,5,.65)
-    bulb((0,3.35,.455),(.297,.036,.033),mint,10,4)
-    sweep([(0,3.32,-.42,.072),(0,3.73,-.13,.11),(0,3.81,.22,.125),(0,3.59,.41,.052)],gold,8)
+    bulb((0,3.419,0),(.595,.58,.545),ocher,24,13)
+    ring((0,3.417,-.16),Z,.549,.038,honey,26,6,ratio=.987)
+    visor((0,3.377,.427),.479,mint,honey,'102c30')
+    for s in [-1,1]:
+        rod((s*.504,3.39,-.019),(s*.644,3.39,-.019),.185,honey,14)
+        rod((s*.621,3.39,-.019),(s*.657,3.39,-.019),.108,umber,12)
+    bud()
+    sash()
     for s in [-1,1]:
         k=str(s)
-        joint('head')
-        hub((s*.374,3.36,0),X*s,.158)
-        sweep([(s*.39,3.38,.01,.079),(s*.49,3.65,-.04,.11),(s*.65,3.97,-.2,.018)],gold,6,False)
-        joint('chest')
-        # Heat vanes, intake stacks and boat-tail coat
-        for i in range(3):
-            x=s*(.67+.087*i);y=2.54+.143*i
-            rod((x,y,-.42),(x,y+.17,-.42),.109,ink,8)
-            rod((x,y+.12,-.42),(x,y+.21,-.42),.115,gold,8)
-        sweep([(s*.43,1.91,-.244,.21,.16),(s*.5,1.5,-.426,.31,.123),(s*.59,1.16,-.62,.35,.065),(s*.63,1.1,-.64,.26,.034)],red,9,True,.62)
         joint('arm'+k,(s*.955,2.704,0),'chest',cycle(.06*s,dz=.045*s))
-        rod((s*.955,2.704,0),(s*1.272,1.96,.053),.289,coal)
-        for j in [-1,1]:
-            rod((s*1.21,2.55,j*.214),(s*1.37,1.92,j*.211),.081,brass,7,True)
+        sweep([(s*.811,2.704,0,.206),(s*1.008,2.601,0,.343),(s*1.166,2.31,.027,.263),(s*1.27,1.97,.053,.171)],navy,12)
+        wraps((1.166*s,2.32,.029),(1.269*s,1.968,.056),.308,.253,3)
         joint('shell'+k,(s*1.065,2.73,0),'arm'+k,cycle(dz=.04*s))
-        bulb((s*1.197,2.742,0),(.61,.507,.565),copper,14,7,.72)
-        sweep([(s*1.168,2.535,0,.633,.595),(s*1.198,2.71,0,.65,.628),(s*1.203,3.07,0,.569,.54),(s*1.144,3.228,0,.376,.344)],brass,14,True,.7)
-        ring((s*1.168,2.569,0),Y,.619,.048,gold,18,6,ratio=.96)
-        hub((s*1.727,2.808,0),X*s,.331,red)
-        for j in [-1,1]:
-            sweep([(s*1.107,2.64,.61*j,.068),(s*1.116,2.99,.575*j,.072),(s*1.118,3.224,.338*j,.071)],gold,6)
-        garden((s*1.185,3.154,0),.508,13)
-        for j in range(3):
-            a=V((s*(.866+j*.307),3.13+.18*sin(1.6*j),-.402))
-            for l in range(8):
-                t=T*l/8
-                d=V((cos(t),sin(t),-.5))
-                leaf(a,a+d*(.231 if j!=1 else .298),.088,pick('ff304d2','ff73922','ffdebb2') if j else 'ff43532',(0,0,-.034),side=(-sin(t),cos(t),0))
-            bulb(a-Z*.068,(.076,.08,.072),'ffe7662',8,5)
-        for j in range(2):
-            x=s*(1.41+j*.122)
-            sweep([(x,3.2,-.24,.04),(x,2.973,-.572,.042),(x+.092*s,2.48,-.621,.025),(x-.085*s,2.225+j*.151,-.591,.012)],moss,5)
-            for l in range(4):
-                a=V((x,2.954-l*.138,-.593))
-                leaf(a,a+V((s*(1 if l%2 else -1)*.106,-.178,-.125)),.061,pick(jade,lime))
+        sweep([(s*1.135,2.516,0,.48,.516),(s*1.116,2.659,0,.479,.521),(s*1.033,2.93,0,.395,.44),
+               (s*.949,3.053,0,.266,.294),(s*.931,3.105,0,.063,.082)],ocher,16)
+        ring((s*1.132,2.541,0),(s*.263,-1,0),.478,.042,honey,18,6,ratio=1.066)
         joint('elbow'+k,(s*1.27,1.96,.05),'arm'+k,cycle(.07))
-        bulb((s*1.27,1.96,.05),(.315,.296,.335),iron,10,6)
-        hub((s*1.485,1.96,.05),X*s,.196)
-        sweep([(s*1.27,1.967,.046,.29),(s*1.316,1.844,.185,.436),(s*1.383,1.423,.311,.497),(s*1.38,1.297,.336,.406)],brass,12,True,.59)
-        for y,z,r,c in [(1.78,.19,.452,copper),(1.7,.23,.462,gold),(1.329,.335,.49,ink),(1.267,.35,.485,gold)]:
-            rod((s*1.38,y,z),(s*1.38,y-.068,z+.02),r,c,12,edge=.045,p=.68)
+        bulb((s*1.27,1.96,.05),(.233,.221,.227),navy,10,6)
+        wraps((s*1.273,1.944,.061),(s*1.329,1.641,.199),.245,.255,3)
+        rod((s*1.319,1.692,.166),(s*1.363,1.382,.305),(.256,.324),teal,14)
+        rod((s*1.348,1.553,.234),(s*1.378,1.237,.348),(.327,.384),ocher,16)
+        for u in [0,1]:
+            a=V((s*(1.348+.032*u),1.54-.233*u,.244+.079*u))
+            rod(a,a+V((.006*s,-.069,.023)),.336+.052*u,honey,14)
         joint('fist'+k,(s*1.38,1.25,.35),'elbow'+k)
-        bulb((s*1.36,1.065,.39),(.434,.407,.419),ink,11,6,.56)
-        for j in range(4):
-            x=s*(1.045+j*.211)
-            bulb((x,.909,.591),(.116,.277,.243),brass,8,6,.52)
-            bulb((x,.847,.379),(.101,.143,.174),copper,7,4,.54,detail=True)
-        bulb((.969*s,1.045,.411),(.164,.216,.237),gold,8,5,.56)
-        leg(s,False,brass,copper)
-    export()
-def antler(a,s,shade,trim):
-    a=V(a)
-    def P(x,y,z):return a+V((s*x,y,z))
-    sweep([(*P(0,0,0),.17),(*P(.27,.43,0),.189),(*P(.83,.63,-.06),.147),(*P(1.23,1.07,-.08),.133),(*P(1.306,1.66,.12),.064),(*P(1.22,2.03,.27),.006)],shade,7,False)
-    for x,y,w,h in [(.18,.32,-.22,.98),(.61,.55,.07,1.043),(1.22,1,.565,.711),(.99,.842,-.089,.52)]:
-        sweep([(*P(x,y,-.05),.114),(*P(x+w*.94,y+.48*h,.1),.084),(*P(x+w,y+h,.22),.008)],shade,6,False)
-        rod(P(x,y-.04,-.044),P(x,y+.11,-.02),.144,trim,7)
-        leaf(P(x,y,.03),P(x+.27,y+.24,.18),.1,trim)
-    for i in range(3):
-        p=P(.6+i*.23,.55+i*.14,-.076)
-        rod(p,p-Y*(.64-i*.1),.012,gold,5,True,edge=0)
-        bulb(p-Y*(.64-i*.1),(.047,.121,.047),trim,6,4,soft=False,detail=True)
+        bulb((s*1.366,1.068,.433),(.365,.331,.386),'9b4927',14,9,.704)
+        bulb((s*1.319,.992,.566),(.321,.24,.259),'9b4927',12,7,.796)
+        bulb((s*1.057,1.067,.444),(.163,.207,.209),umber,11,6,.84)
+        leg(s,False,navy,gold)
+    export(.31)
 
-# Terranes and the remaining lineages are defined below.
+
+def emblem(p,r,trim,eye):
+    a=V(p)
+    rod(a-Z*.132,a+Z*.017,r,'531d2b',20)
+    rod(a-Z*.058,a+Z*.056,r*.964,trim,22)
+    rod(a+Z*.037,a+Z*.074,r*.756,'5e243c',18)
+    bulb(a+Z*.059,(r*.662,.091,r*.662),eye,18,8,axis=Z)
+    ring(a+Z*.061,Z,r*.766,.018,'fff0ba1',20,5,detail=True)
+
 def titan(idx,name,shade,main,trim,eye):
     start(name,(6*idx+7,0,0))
+    color=['682948','245e60','65202e','414280','3e4773','9e383c','592950','275572','956947','306068'][idx]
+    belt=['bd2639','e24050','f35429','ec8384','f64d49','107474','eb4c44','db5829','9c263a','cf3333'][idx]
     joint('chest',(0,1.58,0),motion=cycle(.056,y=.046))
-    from masks import torso,face
-    torso(idx,shade,main,trim,eye)
+    depth=[1,.913,1.18,.88,.78,1.187,.921,1.08,1.04,.926][idx]
+    # A tapered tunic with a narrow belt. Colour blocking carries to the side view.
+    sweep([(0,1.471,0,.583,.432),(0,1.873,0,.457,.377),(0,2.121,0,.597,.41),(0,2.444,.033,.831*depth,.579),
+           (0,2.66,.016,.932*depth,.535),(0,2.807,0,.795*depth,.482),(0,2.919,0,.467,.342)],shade,18,p=.86)
+    for s in [-1,1]:
+        sweep([(.168*s,1.844,.381,.049,.014),(.33*s,2.103,.381,.057,.036),(.654*s,2.391,.402,.101,.073),
+               (.836*s,2.648,.273,.084,.046),(.529*s,2.869,-.036,.035)],color,8)
+    sweep([(0,2.638,0,.437,.322),(0,2.863,-.046,.351,.31),(0,3.197,-.123,.286,.26),
+           (0,3.452,-.071,.251,.291)],color,14)
+    rod((0,2.794,0),(0,2.89,-.035),(.437,.385),trim,16)
     joint('rotor',(0,2.453,.686),'chest',cycle(dz=.35))
-    hub((0,2.453,.605),Z,.351,eye,trim)
+    emblem((0,2.453,.647),.356,trim,eye)
     joint('head',(0,2.9,0),'chest',cycle(.06,.145))
     face(idx,shade,main,trim,eye)
+    sash(True,belt)
     for s in [-1,1]:
         k=str(s)
         joint('horn'+k,(s*.355,3.419,.158),'head',cycle(dz=.032*s))
-        if idx==0:antler((s*.355,3.419,.158),s,shade,trim)
+        crown(idx,s,shade,main,trim,eye)
+        joint('wing'+k,(s*.412,2.76,-.416),'chest',cycle(dy=.39*s,dz=.11*s))
+        fan(idx,s,shade,main,trim,eye)
         joint('arm'+k,(s*1.004,2.705,0),'chest',cycle(.073*s,dz=.04*s))
-        sweep([(s*.96,2.846,0,.432),(s*1.169,2.493,0,.374),(s*1.309,1.925,.102,.241)],shade,9,False)
+        sweep([(s*.91,2.754,0,.26),(s*1.092,2.581,.002,.273*depth),(s*1.181,2.296,.037,.247*depth),
+               (s*1.273,2.04,.084,.171),(s*1.309,1.923,.103,.16)],color,12)
+        if idx in (2,5,8):
+            # Heavy schools wear a short, padded sleeve. Lean fliers keep bare arms.
+            sweep([(s*.946,2.74,0,.221),(s*1.094,2.559,.031,.302),(s*1.212,2.239,.042,.274)],shade,11)
+            rod((s*1.203,2.292,.04),(s*1.231,2.222,.042),.28,trim,11)
         joint('shell'+k,(s*1.142,2.72,.05),'arm'+k,cycle(dz=.06*s))
-        bulb((s*1.246,2.736,0),(.549,.5,.59),main,10,6,.81,soft=False)
-        for j in range([5,2,4,0,3,3,1,5,4,0][idx]):
-            t=T*j/5
-            p=V((s*1.263,2.708+.23*cos(t),.37*sin(t)))
-            sweep([(*p,.196),(*(p+V((s*.371,.21,.031))),.186),(*(p+V((s*.685,.6+.24*cos(t),-.341))),.013)],pick(main,shade,trim),6,False)
+        # The upturned edge points away from the camera-facing, circular seal.
+        shell=[]
+        for y,w,d,lift,x in [(2.49,.571,.544,.228,1.16),(2.571,.56,.539,.201,1.152),
+                            (2.787,.451,.462,.105,1.054),(2.981,.343,.313,.008,.899),(3.17,.117,.117,-.078,.712)]:
+            shell.append([(s*(x+w*cos(j*T/16)),y+lift*cos(j*T/16),d*sin(j*T/16))for j in range(16)])
+        skin(shell[:2],trim);skin(shell[1:],main)
         joint('seal'+k,(s*1.259,2.711,.519),'shell'+k)
-        hub((s*1.259,2.711,.53),Z,.333,eye,trim)
+        emblem((s*1.244,2.711,.472),.216,trim,eye)
         joint('elbow'+k,(s*1.309,1.925,.102),'arm'+k,cycle(.08))
-        bulb((s*1.309,1.925,.102),(.285,.284,.295),trim,8,5,soft=False)
-        sweep([(s*1.309,1.96,.105,.22),(s*1.471,1.708,.202,.489),(s*1.411,1.289,.363,.36),(s*1.359,1.07,.441,.266)],main,9,False)
-        for i in range(3):
-            leaf((s*1.507,1.341,.192+i*.19),(s*(1.868+.23*sin(i)),2.122,.116+i*.12),.174,shade)
+        bulb((s*1.304,1.941,.107),(.184,.183,.174),color,11,6)
+        sweep([(s*1.298,1.947,.095,.152),(s*1.342,1.759,.154,.21*depth),(s*1.341,1.609,.227,.234*depth),
+               (s*1.365,1.331,.334,.158),(s*1.364,1.054,.439,.141)],color,11)
+        rod((s*1.364,1.241,.379),(s*1.36,1.087,.437),(.184,.181),trim,12)
         joint('fist'+k,(s*1.359,1.07,.441),'elbow'+k)
-        bulb((s*1.359,.959,.483),(.382,.305,.311),shade,9,5,.71,soft=False)
-        for j in ([] if idx in [5,9] else [-1,0,1]):
-            x=s*(1.34+.223*j)
-            sweep([(x,.976,.515,.15),(1.087*x,.635,.704,.131),(.99*x,.412,.827,.035),(.93*x,.353,1.056,.003)],trim,6,False)
-        leg(s,True,shade,main)
-        if idx:anatomy(idx,s,shade,main,trim,eye)
-    export()
+        hand(idx,s,color,main,trim,shade)
+        leg(s,True,color if idx not in (1,4,7,9) else shade,trim)
+    export(.333)
+
 if __name__=='__main__':
     init('The Flooded Conservatory')
     hero()
-    titan(0,'Stag','2520391','5031581','ff954d1','ff464b2')
     for j,args in enumerate([
-        ('Lotus','1734491','18745f1','ffc4601','ff79922'),
-        ('Ram','2f20301','8327191','eb97321','ff65252'),
-        ('Moth','2324531','284c891','a9f5df1','fff78c2'),
-        ('Heron','32294b1','9ac2bd1','ffc0761','ff62332'),
-        ('Crab','2934461','bf3b271','ffb6431','6afaff2'),
-        ('Cobra','30204b1','7a377e1','e69b4a1','56fff22'),
-        ('Wolf','141f361','3560811','70c2c51','ff73282'),
-        ('Crown','3548521','d4bc891','f5aa451','f455762'),
-        ('Rival','1927371','34697a1','d895421','f65d462')
-    ]):titan(j+1,*args)
+        ('Stag','301932','323056','f5ad4b1','ff4b402'),
+        ('Lotus','143349','117064','ffc4601','ff79922'),
+        ('Ram','481f2a','a42e1b','eb97321','ff65252'),
+        ('Moth','292339','334f93','a9f5df1','fff78c2'),
+        ('Heron','31294b','96cec4','ffc0761','ff62332'),
+        ('Crab','1b3546','bd3a2a','ffb6431','6afaff2'),
+        ('Cobra','292046','7b367f','e69b4a1','56fff22'),
+        ('Wolf','171f31','376280','70c2c51','ff73282'),
+        ('Crown','343448','d4ad75','f5aa451','f455762'),
+        ('Rival','192737','34697a','d895421','f65d462')
+    ]):titan(j,*args)
     finish('giants')

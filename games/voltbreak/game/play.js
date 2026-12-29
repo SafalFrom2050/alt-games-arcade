@@ -1,3 +1,4 @@
+import {controller,keys as padKey} from '../../shared/gamepad.js'
 import {Engine,tint,mix} from './engine.js'
 import {render,suits} from './scene.js'
 import {effects,course} from './rooftops.js'
@@ -33,7 +34,7 @@ function set(view,remember=false){
  overlay.hidden=!ingame;overlay.classList.toggle('left',prefs.left)
  document.body.classList.toggle('reduce',prefs.reduced)
  panel.className=view
- panel.innerHTML=ingame?'':content(state)
+ panel.innerHTML=ingame?'':content(state,gamepad.label)
  panel.scrollTop=0
  $('#announcer').textContent=ingame?state.job.name+' · Run':panel.querySelector('h2')?.textContent||'Voltbreak'
  if(!ingame){
@@ -145,7 +146,8 @@ function action(a){
     case 'retry':retry();break
  }
 }
-const controlsPad=controls({active,pause,retry,left:()=>prefs.left,unlock:()=>{if(radio.c?.state!=='running')radio.unlock()},onKeyboard:()=>{},menu:code=>{
+const controlsPad=controls({active,pause,retry,left:()=>prefs.left,unlock:()=>{if(radio.c?.state!=='running')radio.unlock()},onKeyboard:()=>{},menu:menuKey})
+function menuKey(code){
  if(state.view==='paused'&&code!=='KeyR')action('resume')
  else if(code==='KeyR'&&['paused','failed'].includes(state.view))action('retry')
  else if(code==='Escape'){
@@ -153,7 +155,20 @@ const controlsPad=controls({active,pause,retry,left:()=>prefs.left,unlock:()=>{i
    else if(state.view==='tip')action('got')
    else if(state.view!=='title')action('home')
  }
-}})
+}
+// Keep short taps until the next physics step, even at a high refresh rate.
+let stick=null,takeoff=false,roll=false
+const gamepad=controller({
+ mode:()=>state.view,active,pause,root:()=>panel,primary:'.primary,.job.active',
+ back:()=>menuKey('Escape'),start:()=>state.view==='title'?action('continue'):menuKey('Escape'),
+ bindings:[['Stick','Steer / sprint / brake'],['south rt','Jump, hold to glide'],['west lt','Hold line, release to swing'],['east rb','Air trick']],
+ clear(){stick=null;takeoff=roll=false},
+ play(p){
+   stick=p
+   if(p.hit(padKey.south|padKey.rt))takeoff=true
+   if(p.hit(padKey.east|padKey.rb))roll=true
+ }
+})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]')
  if(b&&!b.disabled)action(b.dataset.act)
@@ -235,6 +250,7 @@ function frame(ms){
  requestAnimationFrame(frame)
  let elapsed=Math.max(0,(ms-now)/1000);now=ms
  if(broken||document.hidden)return
+ gamepad.poll(ms)
  seconds+=Math.min(.05,elapsed)
  if(active()){
     const p=state.p
@@ -248,6 +264,12 @@ function frame(ms){
     else acc+=Math.min(elapsed,.08334)*pace(p,book)
     if(acc>=dt-1e-8){
       const cmd=controlsPad.read()
+      if(stick){
+        cmd.x=stick.x;cmd.y=-stick.y
+        cmd.wing=stick.down(padKey.south|padKey.rt);cmd.hook=stick.down(padKey.west|padKey.lt)
+        cmd.jump=cmd.jump||takeoff;cmd.trick=cmd.trick||roll
+        takeoff=roll=false
+      }
       controlsPad.show(cmd)
       while(acc>=dt-1e-8&&active()){
          acc-=dt;advance(cmd);cmd.jump=cmd.trick=false

@@ -286,7 +286,7 @@ export function world(canvas){
   }
   let x=p.x-(p.form?.29:0)*sin(p.a),z=p.z-(p.form?.29:0)*cos(p.a)
   let attack=p.atk<=0?0:sin(pi*(1-p.atk/(p.combo===2?.51:.315)))
-  nim(e,m(x,foot+(p.form?size*.78:0),z,p.a,p.form?.832:.96,p.dash>0?.48:0),t,p.pace,p.form,p.phase,attack,p.inv>0?.39+.29*sin(31*t):0)
+  nim(e,m(x,foot+(p.form?size*.854:0),z,p.a,p.form?.832:.96,p.dash>0?.48:0),t,p.pace,p.form,p.phase,attack,p.inv>0?.39+.29*sin(31*t):0)
   if(!g.friend){
    let h=towards(p,p.a+pi,.39)
    hart(e,m(h.x,foot+.58,h.z,p.a+pi,.36),t,0,0,p.phase,.53)
@@ -307,10 +307,10 @@ export function world(canvas){
   terrain.draw(0,0,t,2,true,1.22,true)
   const x=wide?.023:-.63
   const y=ground({x,z:.29})
-  const tilt=.38+.14*sin(t*.88)
+  const tilt=.33+.109*sin(t*.88)
   hart(e,m(x,y,.29,tilt,.867),t,0,0,t,Math.max(0,sin(t*1.14))*.43)
   let h=ground({x:x+1.55,z:0})
-  nim(e,m(x+1.55,h,0,-.77+.126*sin(t),.927),t,0,false)
+  nim(e,m(x+1.55,h,0,-.686+.126*sin(t),1.022),t,0,false,t,0,0,'meet')
   shadow(x,y,.29,.75);shadow(x+1.55,h,0,.62)
   put('arch',m(0,.76,-4.47,0,1.2))
   for(let i of [-1,1]){
@@ -343,7 +343,7 @@ export function world(canvas){
    const sy=ground({x:px-.65,z:pz}),ny=ground({x:px+1.03,z:pz})
    shadow(px-.65,sy,pz,.83);shadow(px+1.03,ny,pz,.53)
    hart(e,m(px-.65,sy+.133*beat,pz,.61,.848),t,0,0,t,beat*.933,.16)
-   nim(e,m(px+1.03,ny,pz,-.78,.91),t,0,false,t,dance.listen?0:beat*.32)
+   nim(e,m(px+1.03,ny,pz,-.78,.91),t,0,false,t,dance.listen?0:beat*.32,0,'meet')
    for(let i=0;i<3;i++)put('gem',m(px-.91+.5*i,p.y+2.48+.121*sin(t*5+i),pz,t,.34),[aqua,gold,rose][i])
   }else if(isHub||story){
    const a=map.nodes[0]
@@ -365,11 +365,11 @@ export function world(canvas){
     hart(e,m(-.362,sy,.48,.94,.79,.18,.065,.54,.81),t,0,0,t,-.49)
     nim(e,m(.712,ny,0,-1.04,.841,.31),t,0,true)
    }else if(pocket){
-    nim(e,m(.58,1.14,0,-1.68,1.12),t)
-    hart(e,m(.919,1.96,.301,-.443,.41),t,0,0,t,sin(t*2)*.33)
+    nim(e,m(.345,1.14,0,-.728,1.12),t,0,false,t,0,0,'meet')
+    hart(e,m(1.082,1.926,.217,-.555,.419),t,0,0,t,sin(t*2)*.33)
    }else{
     hart(e,m(.11,ground({x:.11,z:.42}),.42,-.56,.73),t,0,0,t,.27*sin(t*2))
-    nim(e,m(1.28,ground({x:1.28,z:0}),0,-1.1,.9),t)
+    nim(e,m(1.28,ground({x:1.28,z:0}),0,-.889,.967),t,0,false,t,0,0,'meet')
    }
    const restored=Object.keys(d.done).length
    for(let j=0;j<7;j++){

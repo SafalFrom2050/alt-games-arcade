@@ -41,7 +41,20 @@ const advice={
  race:'Push forward or hold W for speed. Release the line on lime.',
  land:'Follow the lime takeoff marks and land at the arch.'
 }
-export function content(s){
+function instruction(tip,label){
+ if(!label)return tips[tip][1]
+ const jump=label('south'),line=label('west')
+ return ({
+   jump:'Press '+jump+' at the yellow arrows when JUMP turns lime. Steer with the left stick.',
+   wing:'Hold '+jump+' through takeoff to glide all the way across.',
+   cable:'Hold '+line+' at the cyan arrows. Release when the marker turns lime.',
+   snap:'Release '+line+' on lime, then hold '+jump+' to open the wing.',
+   wall:'Steer into the stripe as you jump. Release '+jump+', then press it again near the end to kick.',
+   trick:'Press '+label('east')+' to roll while gliding. Finish your roll before landing.',
+   bridge:'Hold '+jump+' at the edge. Release briefly before the red bridge, then hold again underneath.'
+ })[tip]||tips[tip][1]
+}
+export function content(s,label){
  const {book:b,view:v,job:j,run,p,d,tip,returnTo:back,trial,spin,preview,record,fail}=s
  const n=next(b),done=cleared(b),pr=b.prefs
  const valid=districts[d],district=valid[0],id=j.id
@@ -76,7 +89,7 @@ export function content(s){
      html=heading(j.trial?'Night ride '+(id-47):district+' / '+two(id+1),j.name,'map')+
       note(j.speaker,j.brief)+
       '<div><small class="kicker">'+(j.trial?'Challenge':'Final leg')+'</small><h3 class="yellow">'+text+'</h3></div>'+
-      detail(j.id===0?'Tap Jump to leap. Hold to glide. Steering is yours. Tips pause the action on your first delivery.':advice[j.goal.key])+
+      detail(j.id===0?(label?'Press '+label('south')+' to leap. Hold to glide. Use the left stick to steer.':'Tap Jump to leap. Hold to glide. Steering is yours. Tips pause the action on your first delivery.'):advice[j.goal.key])+
       detail('◆ Deliver &nbsp; ◆ '+(j.trial?(j.id===48?'10 stamps':'6 stamps'):j.star.key==='race'?'Race Lo on leg 4':badge(j.star.key,j.star.n))+' &nbsp; ◆ '+(!j.trial&&j.star.key==='clean'?'13 stamps':'Zero retries'))+
       (r?row('<b>'+clock(r.best)+'</b>',medals(r.badges))+(j.trial?'':detail(j.pair.map((name,i)=>(r.paths&(1<<i)?'✓ ':'○ ')+name).join(' &nbsp; / &nbsp; '))):'')+
       (ck&&ck.sector?detail('Checkpoint saved · '+j.pair[ck.branch]+' · '+clock(ck.time)):'')+
@@ -104,7 +117,7 @@ export function content(s){
      note('Wall and gates','Jump toward the striped wall. Kick near its end by tapping Jump again. Pass between pink strips. Lime chevrons score a precision thread.')+
      detail('P or Escape pauses. R restarts the current leg. Four legs make a job. Your side of the first arch chooses the route. The first completed vote on each line stands.')+btn('back','Got it')
      break
-   case 'tip':html='<small class="kicker">Courier school</small><h2>'+tips[tip][0]+'</h2><p>'+tips[tip][1]+'</p>'+primary('got','Ready')+btn('skip','Turn off tips')
+   case 'tip':html='<small class="kicker">Courier school</small><h2>'+tips[tip][0]+'</h2><p>'+instruction(tip,label)+'</p>'+primary('got','Ready')+btn('skip','Turn off tips')
      break
    case 'paused':html=heading(district+' / paused',j.name,'resume')+detail((j.trial?'Night ride':'Leg '+(p.course.sector+1))+' · '+clock(run.time+p.time)+' · '+count(p.score+run.score,'point'))+
      primary('resume','Resume')+row(btn('retry','Retry leg'),btn('how','Moves'))+row(btn('map','Lines'),btn('options','Settings'),audio)+memory

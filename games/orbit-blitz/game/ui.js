@@ -181,6 +181,7 @@ export function menu(g){
  }
 }
 export function hud(g){
+ const label=g.pad?.label
  const s=g.m.spec
  const action=(k,s,t)=>`<button data-control="${k}" id="${k}" aria-label="${t}">${icon(s)}<b>${t}</b></button>`
  return `<section id="hud">
@@ -192,7 +193,7 @@ export function hud(g){
  <div id="aim"></div><div id="edge"></div>
  <div id="callout"><div id="shout"></div><div id="small"></div></div>
  <div id="intro" class="${s.tip?'lesson':''}">${tag(s.i!=null||s.drill!=null?s.title:courts[s.arena][0])}<strong>${s.goal||(s.away?'Defend the blue goal':'Attack the red goal&nbsp;↑')}</strong>
- <span>${s.tip||(s.away?'Drag to run · Tap Tackle':'Drag to run · Tap Shoot')}</span><small>${s.tip?'':'WASD · Space · K · Shift'}</small></div>
+ <span>${s.tip||(label?'Left stick to run · '+label('west')+(s.away?' tackle':' shoot'):s.away?'Drag to run · Tap Tackle':'Drag to run · Tap Shoot')}</span><small>${s.tip?'':label?label('south')+' pass · '+label('east')+' dash · Right stick to aim':'WASD · Space · K · Shift'}</small></div>
  ${button('skip','Skip','skip','skip','id="skip"')}
  </section>`
 }

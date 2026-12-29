@@ -155,9 +155,18 @@ export function guide(act){
     set(by('play'),icon('play')+(save?'Continue':'Explore'))
     set(by('event'),icon('race')+'Ring Rush <small>'+(best?best+' pts':LIMIT+'s')+'</small>')
   }
-  function hud(g,q,touch){
+  let controlsShown
+  function hud(g,q,touch,label){
     const air=g.riding==='dart',bram=g.riding==='bram'
-    by('hud').classList.toggle('keys',!touch)
+    const controls=label?.('south')||(touch?'touch':'keys')
+    if(controls!==controlsShown){
+      controlsShown=controls
+      by('hud').classList.toggle('keys',controls==='keys')
+      for(const [el,pos] of [[strike,'west'],[leap,'south'],[boost,'east']]){
+        if(label)el.dataset.button=label(pos)
+        else delete el.dataset.button
+      }
+    }
     const clock=g.under?'Colony':g.rain?'Rain':g.dark>.5?'Night':g.clock>90?'Dusk':'Day'
     const badge=g.tools.guard?(g.guard>0?' · '+Math.ceil(g.guard):icon('shield')):''
     const river=g.zone==='river',a=g.archive
@@ -169,7 +178,7 @@ export function guide(act){
     set(quest,icon(q.p?'arrow':g.under?'map':'pack',q.p?Math.round(turn(g.yaw,bearing(g,q.p))*28)/28:0)+q.title+(d?'<small>'+Math.ceil(d)+' cm</small>':''))
     const nearby=offer(g)
     use.hidden=!nearby
-    if(nearby)set(use,(touch?'':'<kbd>E</kbd>')+icon(nearby[0]==='home'?'camp':nearby[0]==='bram'?'ram':nearby[0]==='land'?'dive':'talk')+nearby[1])
+    if(nearby)set(use,(label?'<kbd>'+label('north')+'</kbd>':touch?'':'<kbd>E</kbd>')+icon(nearby[0]==='home'?'camp':nearby[0]==='bram'?'ram':nearby[0]==='land'?'dive':'talk')+nearby[1])
     by('drink').hidden=!!g.zone||g.hp===health(g)||!g.bag.dew||g.race
     utilities.forEach(b=>{b.hidden=g.race||!!g.zone&&b.dataset.act==='pack'})
     set(strike,river?icon('paddle')+'Paddle':g.zone?icon('dew')+'Mist':air?icon('dive')+'Dive':bram?icon('ram')+'Ram':icon('strike')+'Strike')
@@ -180,10 +189,10 @@ export function guide(act){
     const tip=river&&nearby?.[0].startsWith('fish')&&g.speed>3?'Hold Brake to catch the cork':
       g.zone==='glass'&&nearby?.[0].startsWith('rotate')?'Read bottle notes in your map':
       g.zone==='glass'&&!a.bloom&&d<2.5&&!g.carry&&lit(a)===3?'Hold Mist to lift pollen':
-      g.race?(g.running?'':touch?'Drag up on the left to fly':'Hold W to fly') :
-      g.distance<.35&&g.t<14?(touch?'Drag left side to walk':'WASD to walk · Drag right side to look'):
-      g.distance<4&&g.t<14?(touch?'Tap your goal to face it':'Q to face your goal'):
-      !q.p&&g.under?'Field guide for Ada’s riddle':g.lift===0&&!g.tools.needle&&g.house&&can(g,'needle')?(touch?'Tap the pack above':'B to open pack'):''
+      g.race?(g.running?'':label?'Left stick up to fly':touch?'Drag up on the left to fly':'Hold W to fly') :
+      g.distance<.35&&g.t<14?(label?'Left stick to walk · Right stick to look':touch?'Drag left side to walk':'WASD to walk · Drag right side to look'):
+      g.distance<4&&g.t<14?(label?label('lt')+' to face your goal':touch?'Tap your goal to face it':'Q to face your goal'):
+      !q.p&&g.under?'Field guide for Ada’s riddle':g.lift===0&&!g.tools.needle&&g.house&&can(g,'needle')?(label?label('lb')+' to open pack':touch?'Tap the pack above':'B to open pack'):''
     const msg=g.hold>0?g.toast:tip
     if(hint.textContent!==msg)hint.textContent=msg
   }

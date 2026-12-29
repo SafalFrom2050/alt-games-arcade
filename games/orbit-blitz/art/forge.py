@@ -35,8 +35,8 @@ def joint(i):
  global owner
  owner=i
 def colour(key):
- name=key.lstrip('!*')
- return bytes.fromhex({'kit':'18ecff','trim':'1676e9','accent':'ffff52','glow':'73ffff'}.get(name,name)), (1 if key.startswith('!') else 2 if key.startswith('*') else {'kit':3,'trim':4,'accent':5,'glow':6}.get(name,0))
+ name=key.lstrip('!*~')
+ return bytes.fromhex({'kit':'18ecff','trim':'1676e9','accent':'ffff52','glow':'73ffff'}.get(name,name)), (7 if key.startswith('~') else 1 if key.startswith('!') else 2 if key.startswith('*') else {'kit':3,'trim':4,'accent':5,'glow':6}.get(name,0))
 def mesh(key,vs,fs):
  m=bpy.data.meshes.new(group.name+' '+key)
  pos=V(data['rig'][owner][2:])

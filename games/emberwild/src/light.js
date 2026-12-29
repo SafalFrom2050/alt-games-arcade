@@ -93,6 +93,14 @@ void main(){
    base+=vec3(1.,.31,.02)*.15/(.3+dot(pos-flare,pos-flare));
    if(m==5) base+=vec3(.1,.057,.016)*smoothstep(.54,.8,sunbeam);
    if(m==7)base=color;
+   if(m==8||m==9){
+     // A warm studio bounce keeps faces readable under the orchard canopy.
+     float sunSide=smoothstep(-.48,.82,nl)*(.38+.62*lit);
+     vec3 bounce=mix(vec3(.73,.64,.68),vec3(.77,.8,.95),n.y*.5+.5);
+     vec3 wrap=bounce+sunSide*vec3(.37,.31,.18);
+     vec3 edge=vec3(1.,.74,.45)*f*(.09+.15*max(0.,n.y));
+     base=m==9?color*(.91+.11*sunSide):color*wrap+edge+pow(spec,22.)*lit*.044;
+   }
  }
  base=mix(base,vec3(1.,.92,.68),max(0.,flash));
  outColor=vec4(mix(base,mist,haze*.917),min(1.,1.+flash));

@@ -318,11 +318,11 @@ export function ocean(canvas){
     }
   }else if(title||life<10){
     let u=title?.45+.05*sin(t*.39):life/7
-    let F=title?34:36-15*sin(u*PI)
-    let side=title?(a>1?3:-4):(u-.52)*72
+    let F=title?29:36-15*sin(u*PI)
+    let side=title?(a>1?1:-5.8):(u-.52)*72
     let axis=title?py:0
     let X=sin(axis)*F+cos(axis)*side,Z=cos(axis)*F-sin(axis)*side,H=(title?8:4.33)+sin(t*.94)*1.09
-    let Y=axis+(title?1.13:1.86+.58*cos(u*PI))
+    let Y=axis+(title?1.853+.207*sin(t*.54):1.86+.58*cos(u*PI))
     draw('iris',X,H,Z,title?1.83:1.82,Y,.12,.24*sin(t*.82),.16)
     if(!title)for(let s of [-1,1])dot(X+sin(Y)*6.7+s*cos(Y)*3.64,H+1.4,Z+cos(Y)*6.7-s*sin(Y)*3.64,3,0xffc56a,.36)
   }
