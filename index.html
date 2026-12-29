@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151422">
+  <meta name="description" content="Play 12 open-source browser games with touch or keyboard. Explore the source and build your own version.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23d6fa6e'/%3E%3Cpath d='M15 10 38 24 15 38Z' fill='%23151422'/%3E%3C/svg%3E">
+  <title>Alt Games Arcade</title>
+  <style>* { box-sizing: border-box }
+:root { color-scheme: dark; --ink: #151422; --lime: #d6fa6e }
+body { margin: 0; background: var(--ink); color: #faf9ff; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1280px; margin: auto; padding: clamp(18px,4vw,60px) }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+header { margin-bottom: clamp(24px,3vw,40px) }
+h1, h2, p, ul { margin: 0 }
+h1 { font-size: clamp(2rem,6vw,4.75rem); font-weight: 900; letter-spacing: -.065em; line-height: 1.12 }
+h1 span { color: var(--lime) }
+header p, footer { color: #c6c2db }
+header p { margin-top: .65rem }
+header p span::before { content: " · " }
+a { color: inherit; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent }
+a:focus-visible { outline: 4px solid #fff; outline-offset: 5px }
+.source { display: inline-flex; gap: 10px; align-items: center; border-radius: 40px; padding: 10px 20px; font-weight: 700; background: #d3c2ff; color: #281d43; text-decoration: none }
+.source:hover { background: #efe6ff }
+ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2vw,28px) }
+.game { display: block; height: 100%; border-radius: 26px; background: #252435; overflow: hidden; text-decoration: none; box-shadow: inset 0 0 0 1px #ffffff0a }
+.art { position: relative; aspect-ratio: 5/3; background: #302e46; overflow: hidden }
+img { width: 100%; height: 100%; object-fit: cover; display: block }
+.genre { position: absolute; left: 14px; top: 14px; padding: 5px 11px; font-weight: 650; font-size: .8rem; background: #151422ec; border-radius: 22px }
+.text { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px 14px; padding: 18px 20px 22px }
+h2 { font-size: clamp(1.25rem,2.1vw,1.65rem); line-height: 1.2; letter-spacing: -.035em }
+.text p { color: #d1cfe4; font-size: .96rem; text-wrap: pretty }
+.play { display: grid; grid-column: 2; grid-row: 1/3; align-self: center; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--lime); fill: var(--ink) }
+li:nth-child(3n+2) .play { background: #a3e7ff }
+li:nth-child(3n) .play { background: #ffb8cf }
+.game:hover, .game:focus-visible { background: #35314b }
+footer { padding-top: 36px; font-size: .9rem }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .game img { transition: transform .22s ease-out }
+  .game:hover img { transform: scale(1.035) }
+}
+@media (max-width: 960px) { ul { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+@media (max-width: 640px) {
+  ul { grid-template-columns: 1fr }
+  header p { font-size: .9rem; text-wrap: balance }
+  header p span { display: block }
+  header p span::before { content: none }
+  .source { font-size: .9rem; padding: 9px 16px }
+  main { padding-top: 26px }
+  .text { padding: 16px }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Alt Games <span>Arcade</span></h1>
+        <p>12 games · Touch or keyboard<span>Progress saves in this browser</span></p>
+      </div>
+      <a class="source" href="https://github.com/SafalFrom2050/alt-games-arcade">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <ul aria-label="Choose a game">
+      <li>
+    <a class="game" href="stormback.html" aria-label="Play Stormback">
+      <div class="art">
+        <img src="screenshots/stormback.webp" alt="Mina riding the back of a turquoise sky guardian at sunset" width="720" height="432">
+        <span class="genre">Sky surfing</span>
+      </div>
+      <div class="text">
+        <h2>Stormback</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Ride eight sky guardians to carry a warning home.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="abysslight.html" aria-label="Play Abysslight">
+      <div class="art">
+        <img src="screenshots/abysslight.webp" alt="A yellow submarine and a luminous whale beneath shafts of light" width="720" height="432">
+        <span class="genre">Deep sea rescue</span>
+      </div>
+      <div class="text">
+        <h2>Abysslight</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Find the missing crew before your air runs out.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="voltbreak.html" aria-label="Play Voltbreak">
+      <div class="art">
+        <img src="screenshots/voltbreak.webp" alt="A courier swings between towers above a city street" width="720" height="432">
+        <span class="genre">Rooftop parkour</span>
+      </div>
+      <div class="text">
+        <h2>Voltbreak</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Chain a cable swing into a glide across the city.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="orbit-blitz.html" aria-label="Play Orbit Blitz">
+      <div class="art">
+        <img src="screenshots/orbit-blitz.webp" alt="Three space league players chasing a glowing ball on the pitch" width="720" height="432" loading="lazy">
+        <span class="genre">Arena football</span>
+      </div>
+      <div class="text">
+        <h2>Orbit Blitz</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Bank a winning shot off the wall in two-a-side football.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="ironbloom.html" aria-label="Play Ironbloom">
+      <div class="art">
+        <img src="screenshots/ironbloom.webp" alt="A brass diving suit facing a towering machine in a flooded garden" width="720" height="432" loading="lazy">
+        <span class="genre">Mech duels</span>
+      </div>
+      <div class="text">
+        <h2>Ironbloom</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Catch a giant’s swing and break its glowing seals.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="emberwild.html" aria-label="Play Emberwild">
+      <div class="art">
+        <img src="screenshots/emberwild.webp" alt="Sedge and a rider on a grassy hillside above the orchards" width="720" height="432" loading="lazy">
+        <span class="genre">Creature adventure</span>
+      </div>
+      <div class="text">
+        <h2>Emberwild</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Sing a duet with Sedge and wake the sleeping orchards.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="sundial-gt.html" aria-label="Play Sundial GT">
+      <div class="art">
+        <img src="screenshots/sundial-gt.webp" alt="A red sports car landing on the dirt track at Suncrest Ridge" width="720" height="432" loading="lazy">
+        <span class="genre">Island racing</span>
+      </div>
+      <div class="text">
+        <h2>Sundial GT</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Race island roads or take a detour onto a dirt trail.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="skywake.html" aria-label="Play Skywake">
+      <div class="art">
+        <img src="screenshots/skywake.webp" alt="A golden dragon skimming a river under a stone bridge" width="720" height="432" loading="lazy">
+        <span class="genre">Dragon flight</span>
+      </div>
+      <div class="text">
+        <h2>Skywake</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Skim the river to recharge your dragon’s dash.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="pocket-kaiju.html" aria-label="Play Pocket Kaiju">
+      <div class="art">
+        <img src="screenshots/pocket-kaiju.webp" alt="Mochi towering over the rooftops of a miniature city" width="720" height="432" loading="lazy">
+        <span class="genre">City rampage</span>
+      </div>
+      <div class="text">
+        <h2>Pocket Kaiju</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Grow from a tiny troublemaker into a skyline-sized kaiju.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="gravity-rushdown.html" aria-label="Play Gravity Rushdown">
+      <div class="art">
+        <img src="screenshots/gravity-rushdown.webp" alt="Mountain bikers descending a forest trail at Larch Lake" width="720" height="432" loading="lazy">
+        <span class="genre">Downhill racing</span>
+      </div>
+      <div class="text">
+        <h2>Gravity Rushdown</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Pump into a jump and land ahead of the pack.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="blackwater.html" aria-label="Play Blackwater">
+      <div class="art">
+        <img src="screenshots/blackwater.webp" alt="A red-sailed cutter crossing open water at sunset" width="720" height="432" loading="lazy">
+        <span class="genre">Naval adventure</span>
+      </div>
+      <div class="text">
+        <h2>Blackwater</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Sail for Marigold and hunt down the three keys.</p>
+      </div>
+    </a>
+  </li>
+<li>
+    <a class="game" href="tiny-world.html" aria-label="Play Tiny World">
+      <div class="art">
+        <img src="screenshots/tiny-world.webp" alt="Moss standing beside a ladybird beneath towering garden leaves" width="720" height="432" loading="lazy">
+        <span class="genre">Garden quest</span>
+      </div>
+      <div class="text">
+        <h2>Tiny World</h2>
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.55-.83l13 8a1 1 0 0 1 0 1.66l-13 8A1 1 0 0 1 6 20Z"/></svg></span>
+        <p>Help Moss build a shelter and find the silent bell.</p>
+      </div>
+    </a>
+  </li>
+    </ul>
+    <footer>
+      <span>Use your browser’s Back button to pick another game.</span>
+      <a href="https://github.com/SafalFrom2050/alt-games-arcade/blob/main/CREDITS.md">Game credits</a>
+    </footer>
+  </main>
+</body>
+</html>
