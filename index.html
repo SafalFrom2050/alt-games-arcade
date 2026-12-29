@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151422">
-  <meta name="description" content="Play 12 open-source browser games with touch or keyboard. Explore the source and build your own version.">
+  <meta name="description" content="Play 12 open-source browser games with touch or keyboard. Filter by controller support and see the controls for each game.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23d6fa6e'/%3E%3Cpath d='M15 10 38 24 15 38Z' fill='%23151422'/%3E%3C/svg%3E">
   <title>Alt Games Arcade</title>
   <style>* { box-sizing: border-box }
@@ -23,6 +23,15 @@ a { color: inherit; text-underline-offset: 4px; -webkit-tap-highlight-color: tra
 a:focus-visible { outline: 4px solid #fff; outline-offset: 5px }
 .source { display: inline-flex; gap: 10px; align-items: center; border-radius: 40px; padding: 10px 20px; font-weight: 700; background: #d3c2ff; color: #281d43; text-decoration: none }
 .source:hover { background: #efe6ff }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: -6px 0 24px; font-size: .94rem; color: #cdc8df }
+#controller { display: inline-flex; min-height: 44px; gap: 9px; align-items: center; background: #28273c; color: #f2efff; border: 1px solid #57547c; padding: 7px 14px; border-radius: 28px; font: inherit; font-weight: 650; cursor: pointer }
+#controller span { border-radius: 25px; display: grid; place-items: center; min-width: 23px; background: #494664; color: white }
+#controller[aria-pressed=true], #controller:hover { background: #a3e7ff; color: #102947 }
+#controller[aria-pressed=true] span { background: #102947 }
+.pad-mark { display: grid; place-items: center; position: absolute; top: 14px; right: 14px; border-radius: 30px; background: var(--ink); color: #a3e7ff; height: 30px; width: 40px }
+.game.selected, #controller:focus-visible { outline: 4px solid var(--lime); outline-offset: 5px }
+.game, #controller { scroll-margin: 14px }
+@media (max-width: 410px) { .filters { font-size: .85rem; gap: 10px } #controller { gap: 6px; padding: 7px 10px } }
 ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2vw,28px) }
 .game { display: block; height: 100%; border-radius: 26px; background: #252435; overflow: hidden; text-decoration: none; box-shadow: inset 0 0 0 1px #ffffff0a }
 .art { position: relative; aspect-ratio: 5/3; background: #302e46; overflow: hidden }
@@ -61,6 +70,11 @@ footer { padding-top: 36px; font-size: .9rem }
       </div>
       <a class="source" href="https://github.com/SafalFrom2050/alt-games-arcade">Source on GitHub <span aria-hidden="true">↗</span></a>
     </header>
+    <div class="filters">
+      <button aria-pressed="false" id="controller"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg> Controller games <span>7</span></button>
+      <a href="https://github.com/SafalFrom2050/alt-games-arcade/blob/main/CONTROLLERS.md">Button guide</a>
+      <span id="pad-hint" hidden></span>
+    </div>
     <ul aria-label="Choose a game">
       <li>
     <a class="game" href="stormback.html" aria-label="Play Stormback">
@@ -76,10 +90,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="abysslight.html" aria-label="Play Abysslight">
+    <a class="game" href="abysslight.html" aria-label="Play Abysslight, controller supported" data-controller>
       <div class="art">
-        <img src="screenshots/abysslight.webp" alt="A yellow submarine and a luminous whale beneath shafts of light" width="720" height="432">
+        <img src="screenshots/abysslight.webp" alt="Kestrel follows Iris, a glowing blue ray, through shafts of light" width="720" height="432">
         <span class="genre">Deep sea rescue</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Abysslight</h2>
@@ -89,10 +104,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="voltbreak.html" aria-label="Play Voltbreak">
+    <a class="game" href="voltbreak.html" aria-label="Play Voltbreak, controller supported" data-controller>
       <div class="art">
-        <img src="screenshots/voltbreak.webp" alt="A courier swings between towers above a city street" width="720" height="432">
+        <img src="screenshots/voltbreak.webp" alt="A winged courier gliding over Caelo at sunset" width="720" height="432">
         <span class="genre">Rooftop parkour</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Voltbreak</h2>
@@ -102,10 +118,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="orbit-blitz.html" aria-label="Play Orbit Blitz">
+    <a class="game" href="orbit-blitz.html" aria-label="Play Orbit Blitz, controller supported" data-controller>
       <div class="art">
         <img src="screenshots/orbit-blitz.webp" alt="Three space league players chasing a glowing ball on the pitch" width="720" height="432" loading="lazy">
         <span class="genre">Arena football</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Orbit Blitz</h2>
@@ -115,10 +132,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="ironbloom.html" aria-label="Play Ironbloom">
+    <a class="game" href="ironbloom.html" aria-label="Play Ironbloom, controller supported" data-controller>
       <div class="art">
-        <img src="screenshots/ironbloom.webp" alt="A brass diving suit facing a towering machine in a flooded garden" width="720" height="432" loading="lazy">
+        <img src="screenshots/ironbloom.webp" alt="Keeper catches a punch from Orris, an antlered guardian, in a flooded garden" width="720" height="432" loading="lazy">
         <span class="genre">Mech duels</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Ironbloom</h2>
@@ -128,10 +146,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="emberwild.html" aria-label="Play Emberwild">
+    <a class="game" href="emberwild.html" aria-label="Play Emberwild, controller supported" data-controller>
       <div class="art">
-        <img src="screenshots/emberwild.webp" alt="Sedge and a rider on a grassy hillside above the orchards" width="720" height="432" loading="lazy">
+        <img src="screenshots/emberwild.webp" alt="Nim offers Sedge a hand in a flower-filled clearing" width="720" height="432" loading="lazy">
         <span class="genre">Creature adventure</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Emberwild</h2>
@@ -141,10 +160,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="sundial-gt.html" aria-label="Play Sundial GT">
+    <a class="game" href="sundial-gt.html" aria-label="Play Sundial GT, controller supported" data-controller>
       <div class="art">
         <img src="screenshots/sundial-gt.webp" alt="A red sports car landing on the dirt track at Suncrest Ridge" width="720" height="432" loading="lazy">
         <span class="genre">Island racing</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Sundial GT</h2>
@@ -206,10 +226,11 @@ footer { padding-top: 36px; font-size: .9rem }
     </a>
   </li>
 <li>
-    <a class="game" href="tiny-world.html" aria-label="Play Tiny World">
+    <a class="game" href="tiny-world.html" aria-label="Play Tiny World, controller supported" data-controller>
       <div class="art">
-        <img src="screenshots/tiny-world.webp" alt="Moss standing beside a ladybird beneath towering garden leaves" width="720" height="432" loading="lazy">
+        <img src="screenshots/tiny-world.webp" alt="Moss in a red mushroom cap under giant garden leaves" width="720" height="432" loading="lazy">
         <span class="genre">Garden quest</span>
+        <span class="pad-mark" title="Controller supported" aria-hidden="true"><svg viewBox="0 0 32 24" width="25" height="20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4h10q6 0 7 7l1.4 6q.8 7-5.1 3L20 16h-8l-4.3 4q-5.9 4-5.1-3L4 11q1-7 7-7Z"/><path d="M8 10h5m-2.5-2.5v5m9.5-1h.5m2.5-3h.5"/></svg></span>
       </div>
       <div class="text">
         <h2>Tiny World</h2>
@@ -224,5 +245,7 @@ footer { padding-top: 36px; font-size: .9rem }
       <a href="https://github.com/SafalFrom2050/alt-games-arcade/blob/main/CREDITS.md">Game credits</a>
     </footer>
   </main>
+  <script>(()=>{var r={south:1,east:2,west:4,north:8,lb:16,rb:32,lt:64,rt:128,view:256,start:512,l3:1024,r3:2048,up:4096,down:8192,left:16384,right:32768},O={ps:["\xD7","\u25CB","\u25A1","\u25B3","L1","R1","L2","R2","Share","Options","L3","R3"],xbox:["A","B","X","Y","LB","RB","LT","RT","View","Menu","LS click","RS click"],pad:["South","East","West","North","L1","R1","L2","R2","Select","Start","L3","R3"]},I=t=>Number.isFinite(t)?Math.max(-1,Math.min(t,1)):0;function N(t,d){let n=I(t),c=I(d),e=Math.hypot(n,c),i=e>.17?Math.min(1,(e-.17)/.8)/e:0;return i?[n*i,c*i]:[0,0]}function W(t){if(!t||t.connected===!1)return null;let{mapping:d,id:n="",buttons:c,axes:e}=t;if(!e||!c||c.length<10||e.length<2)return null;let i=/xbox|xinput/i.test(n),p=!i&&/dualshock|dual[ -]?sense|playstation|054c|wireless controller/i.test(n),m=!d&&/dualshock\s*4|05c4|09cc|0ba0/i.test(n)&&e.length===10&&c.length===14,M=!d&&e.length===4&&c.length>=16;if(d!=="standard"&&!m&&!M)return null;let l=0;for(let a=0;a<(m?12:16);a++){let w=c[m&&a<3?[1,2,0][a]:a],E=typeof w=="number"?w:w?.value;(w?.pressed||E>(a===6||a===7?.32:.5))&&(l|=1<<a)}if(m){let a=(e[9]+1)*3.5,w=Math.round(a);Math.abs(a-w)<.08&&(l|=([1,9,8,10,2,6,4,5][w]||0)<<12);for(let E of[3,4])e[E]!==0&&e[E]>-.36&&(l|=1<<E+3)}let[h,g]=N(e[0],e[1]),[o,b]=N(e[2],e[m?5:3]),u=+!!(l&r.right)-+!!(l&r.left),s=+!!(l&r.down)-+!!(l&r.up),x=Math.max(1,Math.hypot(u,s)),y=u||s?u/x:h,v=u||s?s/x:g,C=p?"ps":i?"xbox":"pad",R=!!l||Math.hypot(y,v,o,b)>.075,A=Math.max(Math.abs(y),Math.abs(v)),j=Math.abs(y)>Math.abs(v)?y<0?r.left:r.right:v<0?r.up:r.down;return{index:t.index,family:C,held:l,active:R,x:y,y:v,rx:o,ry:b,dir:j,distance:A,label:a=>O[C][Math.log2(r[a])]||{Stick:"Left stick","Right-stick":"Right stick"}[a]||a,down:a=>!!(l&a),hit(a){return!!(this.pressed&a)}}}function P(){let t,d=new Map,n=-1/0,c=!1,e=0,i=0;function p(){c=!0,i=0}function m(M,l){let h=new Map;for(let u of M){let s=W(u);if(!s)continue;let x=d.get(s.index);s.pressed=s.held&~(x?.held||0),s.started=s.active&&!x?.active,h.set(s.index,s)}let g=t!=null&&!h.has(t);d=h,g&&(t=void 0,n=-1/0,p());let o=h.get(t);if(!o?.active&&(!o||l-n>=220)){let u;for(let s of h.values())(s.started||s.pressed)&&(!u||s.family==="ps")&&(u=s);u&&u.index!==t&&(o=u,t=o.index,i=0)}if(c)return[...h.values()].some(u=>u.active)||(c=!1),{lost:g};if(!o)return{lost:g};o.active&&(n=l);let b=o.distance>=(i===o.dir?.32:.53)?o.dir:0;return o.turn=0,b&&(b!==i||l>=e)&&(o.turn=b,e=l+(b!==i?370:135)),i=b,{lost:g,pad:o}}return{read:m,reset:p}}function T(t,d,n){let c=n===r.left||n===r.right,e=n===r.left||n===r.up?-1:1,i=o=>c?[o.left,o.right,o.top,o.bottom]:[o.top,o.bottom,o.left,o.right],[p,m,M,l]=i(t),h=-1,g=1/0;return d.forEach((o,b)=>{let[u,s,x,y]=i(o),v=e*(u+s-p-m)/2;if(v<4)return;let C=Math.abs(x+y-M-l)/2,R=Math.max(0,x-l,M-y),A=v+C*.45+R*2.4+(R>0?Math.min(120,(m-p)*.9):0);A<g-1&&(h=b,g=A)}),h}var z=[...document.querySelectorAll(".game")],F=document.getElementById("controller"),B=document.getElementById("pad-hint"),H=P(),L=!1,f,k,q=()=>z.filter(t=>!t.parentElement.hidden);function S(t){f?.classList.remove("selected"),f=t,t&&(t.classList.add("selected"),t.focus({preventScroll:!0}),t.scrollIntoView({block:"nearest",inline:"nearest"}))}function D(){L=!L,F.setAttribute("aria-pressed",String(L));for(let t of z)t.parentElement.hidden=L&&!t.hasAttribute("data-controller");f&&S(q().includes(f)?f:q()[0])}F.addEventListener("click",D);function G(){H.reset(),k=null,S(null),B.hidden=!0}for(let t of["blur","pagehide","keydown","pointerdown"])window.addEventListener(t,G);function X(t){if(document.hidden||!navigator.getGamepads)return;let d;try{d=navigator.getGamepads()||[]}catch{return}if(!d.length&&!f)return;let{pad:n,lost:c}=H.read(d,t);if(c){G();return}if(!n||!f&&!n.active)return;let e=q();if(!f){let i=e.includes(document.activeElement)?document.activeElement:e.find(p=>p.hasAttribute("data-controller"));S(i||e[0]),B.textContent=n.label("south")+" opens a game \xB7 "+n.label("north")+" filters for controller support",B.hidden=!1}if(n.hit(r.north))k=null,D();else if(n.turn||n.hit(r.lb|r.rb)){k=null;let i=n.turn?T(f.getBoundingClientRect(),e.map(p=>p.getBoundingClientRect()),n.turn):(e.indexOf(f)+(n.hit(r.lb)?-1:1)+e.length)%e.length;i>=0&&S(e[i])}else if(n.hit(r.south))k=f;else if(k&&!n.down(r.south)){let i=k;k=null,i===f&&i.click()}}function V(t){X(t),requestAnimationFrame(V)}requestAnimationFrame(V);})();
+</script>
 </body>
 </html>
